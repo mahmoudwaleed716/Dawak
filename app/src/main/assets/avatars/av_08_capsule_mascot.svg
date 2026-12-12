@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip08"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg08" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="56%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#082447"/>
+    </radialGradient>
+    <linearGradient id="capTop08" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="capBottom08" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFE9FF"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip08)">
+    <rect width="128" height="128" fill="url(#bg08)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.18"/>
+    <!-- Subtle Drop Shadow -->
+    <ellipse cx="64" cy="108" rx="28" ry="6" fill="#04162E" opacity="0.45"/>
+    <!-- Cute Waving Arms -->
+    <path d="M40,72 Q26,64 27,54" fill="none" stroke="#E0F2FE" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M88,72 Q102,64 101,54" fill="none" stroke="#E0F2FE" stroke-width="5.5" stroke-linecap="round"/>
+    <!-- Capsule Top Half (Cyan-Blue) -->
+    <path d="M40,64 V46 A24,24 0 0,1 88,46 V64 Z" fill="url(#capTop08)"/>
+    <!-- Capsule Bottom Half (Glossy White) -->
+    <path d="M40,64 H88 V82 A24,24 0 0,1 40,82 Z" fill="url(#capBottom08)"/>
+    <!-- Center Seam Highlight -->
+    <path d="M40,64 H88" stroke="#7DD3FC" stroke-width="2"/>
+    <!-- 3D Gloss Highlight -->
+    <path d="M48,38 C49,31 54,28 59,27" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+    <!-- Friendly Face on Capsule -->
+    <circle cx="53" cy="52" r="3.4" fill="#082447"/>
+    <circle cx="75" cy="52" r="3.4" fill="#082447"/>
+    <circle cx="54.2" cy="50.8" r="1.2" fill="#FFFFFF"/>
+    <circle cx="76.2" cy="50.8" r="1.2" fill="#FFFFFF"/>
+    <ellipse cx="47" cy="57.5" rx="3.8" ry="2" fill="#BAE6FD" opacity="0.65"/>
+    <ellipse cx="81" cy="57.5" rx="3.8" ry="2" fill="#BAE6FD" opacity="0.65"/>
+    <path d="M56,57 Q64,63 72,57" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Little Plus Sparkle -->
+    <path d="M64,73 V83 M59,78 H69" stroke="#0EA5E9" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#7DD3FC" stroke-opacity="0.65" stroke-width="2.5"/>
+</svg>

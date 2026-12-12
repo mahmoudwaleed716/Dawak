@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip09"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg09" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="56%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#07223B"/>
+    </radialGradient>
+    <linearGradient id="cross09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <linearGradient id="crossDepth09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip09)">
+    <rect width="128" height="128" fill="url(#bg09)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.18"/>
+    <ellipse cx="64" cy="108" rx="30" ry="6" fill="#04162E" opacity="0.45"/>
+    <!-- 3D Back Shadow Layer of Cross -->
+    <path d="M51,28 A7,7 0 0,1 58,21 H70 A7,7 0 0,1 77,28 V47 H96 A7,7 0 0,1 103,54 V66 A7,7 0 0,1 96,73 H77 V92 A7,7 0 0,1 70,99 H58 A7,7 0 0,1 51,92 V73 H32 A7,7 0 0,1 25,66 V54 A7,7 0 0,1 32,47 H51 Z" transform="translate(2,4)" fill="url(#crossDepth09)" opacity="0.75"/>
+    <!-- Main Rounded Medical Cross Mascot -->
+    <path d="M51,28 A7,7 0 0,1 58,21 H70 A7,7 0 0,1 77,28 V47 H96 A7,7 0 0,1 103,54 V66 A7,7 0 0,1 96,73 H77 V92 A7,7 0 0,1 70,99 H58 A7,7 0 0,1 51,92 V73 H32 A7,7 0 0,1 25,66 V54 A7,7 0 0,1 32,47 H51 Z" fill="url(#cross09)" stroke="#7DD3FC" stroke-width="1.5"/>
+    <!-- Glossy Top Accent -->
+    <path d="M56,26 H70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+    <!-- Cute Face -->
+    <circle cx="54" cy="57" r="3.4" fill="#082447"/>
+    <circle cx="74" cy="57" r="3.4" fill="#082447"/>
+    <circle cx="55.1" cy="55.8" r="1.1" fill="#FFFFFF"/>
+    <circle cx="75.1" cy="55.8" r="1.1" fill="#FFFFFF"/>
+    <ellipse cx="47" cy="63" rx="3.8" ry="2" fill="#38BDF8" opacity="0.35"/>
+    <ellipse cx="81" cy="63" rx="3.8" ry="2" fill="#38BDF8" opacity="0.35"/>
+    <path d="M57,64 Q64,70 71,64" fill="none" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Sparkle Stars -->
+    <circle cx="32" cy="34" r="2.2" fill="#67E8F9"/>
+    <circle cx="96" cy="36" r="1.8" fill="#BAE6FD"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#67E8F9" stroke-opacity="0.65" stroke-width="2.5"/>
+</svg>

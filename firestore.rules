@@ -1,0 +1,988 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    function isValidSession(data, uid) {
+      return data.keys().hasAll(['uid', 'phone', 'name', 'role', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'phone', 'name', 'role', 'updatedAt']) &&
+        data.uid is string &&
+        data.uid == uid &&
+        data.phone is string &&
+        data.phone.size() >= 3 &&
+        data.phone.size() <= 40 &&
+        data.name is string &&
+        data.name.size() > 0 &&
+        data.name.size() <= 120 &&
+        data.role in ['patient', 'pharmacist'] &&
+        (
+          data.role != 'pharmacist' ||
+          data.phone == '01006598259' ||
+          isActiveStaffWithPhone(data.phone)
+        ) &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function hasSession() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/chatSessions/$(request.auth.uid));
+    }
+
+    function sessionData() {
+      return get(/databases/$(database)/documents/chatSessions/$(request.auth.uid)).data;
+    }
+
+    function isOwnerSession(s) {
+      return s.phone == "01006598259" && s.role == "pharmacist";
+    }
+
+    function isOwner() {
+      return hasSession() && isOwnerSession(sessionData());
+    }
+
+    function isStaffDocActive(d) {
+      return d.active == true && (!('replaced' in d) || d.replaced != true);
+    }
+
+    function isStaffDocActiveAndPhone(d, phone) {
+      return isStaffDocActive(d) && d.phone == phone;
+    }
+
+    function isActiveStaffWithPhone(phone) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &&
+        isStaffDocActiveAndPhone(get(/databases/$(database)/documents/staff/$(request.auth.uid)).data, phone);
+    }
+
+    function staffDocHasPerm(d, perm) {
+      return isStaffDocActive(d) &&
+        ('perms' in d) &&
+        d.perms is map &&
+        (perm in d.perms) &&
+        d.perms[perm] == true;
+    }
+
+    function hasStaffPerm(perm) {
+      return isOwner() || (
+        isSignedIn() &&
+        exists(/databases/$(database)/documents/staff/$(request.auth.uid)) &&
+        staffDocHasPerm(get(/databases/$(database)/documents/staff/$(request.auth.uid)).data, perm)
+      );
+    }
+
+    function isValidStaffPerms(perms) {
+      return perms is map &&
+        perms.keys().hasAll([
+          'products_edit',
+          'products_delete',
+          'prices',
+          'availability',
+          'import',
+          'orders',
+          'chat_view',
+          'chat_reply',
+          'prescriptions',
+          'services',
+          'offers',
+          'reports'
+        ]) &&
+        perms.keys().hasOnly([
+          'products_edit',
+          'products_delete',
+          'prices',
+          'availability',
+          'import',
+          'orders',
+          'chat_view',
+          'chat_reply',
+          'prescriptions',
+          'services',
+          'offers',
+          'reports'
+        ]) &&
+        perms.products_edit is bool &&
+        perms.products_delete is bool &&
+        perms.prices is bool &&
+        perms.availability is bool &&
+        perms.import is bool &&
+        perms.orders is bool &&
+        perms.chat_view is bool &&
+        perms.chat_reply is bool &&
+        (!perms.chat_reply || perms.chat_view) &&
+        perms.prescriptions is bool &&
+        perms.services is bool &&
+        perms.offers is bool &&
+        perms.reports is bool;
+    }
+
+    function isValidStaffShift(shift) {
+      return shift is map &&
+        shift.keys().hasAll(['enabled', 'days', 'fromHour', 'fromMinute', 'toHour', 'toMinute']) &&
+        shift.keys().hasOnly(['enabled', 'days', 'fromHour', 'fromMinute', 'toHour', 'toMinute']) &&
+        shift.enabled is bool &&
+        shift.days is list &&
+        shift.days.size() <= 7 &&
+        shift.fromHour is int && shift.fromHour >= 0 && shift.fromHour <= 23 &&
+        shift.fromMinute is int && shift.fromMinute >= 0 && shift.fromMinute <= 59 &&
+        shift.toHour is int && shift.toHour >= 0 && shift.toHour <= 23 &&
+        shift.toMinute is int && shift.toMinute >= 0 && shift.toMinute <= 59;
+    }
+
+    function isValidStaffDoc(data) {
+      return data.keys().hasAll([
+          'name',
+          'phone',
+          'role',
+          'active',
+          'replaced',
+          'aliasVersion',
+          'perms',
+          'shift',
+          'createdBy',
+          'createdAt',
+          'updatedBy',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name',
+          'phone',
+          'role',
+          'active',
+          'replaced',
+          'aliasVersion',
+          'perms',
+          'shift',
+          'createdBy',
+          'createdAt',
+          'updatedBy',
+          'updatedAt'
+        ]) &&
+        data.name is string &&
+        data.name.size() >= 2 &&
+        data.name.size() <= 120 &&
+        data.phone is string &&
+        data.phone.size() == 11 &&
+        data.phone.matches('^01[0125][0-9]{8}$') &&
+        data.phone != '01006598259' &&
+        data.role in ['manager', 'worker'] &&
+        data.active is bool &&
+        data.replaced is bool &&
+        data.aliasVersion is int &&
+        data.aliasVersion >= 1 &&
+        isValidStaffPerms(data.perms) &&
+        isValidStaffShift(data.shift) &&
+        data.createdBy is string &&
+        data.createdBy.size() > 0 &&
+        data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedBy is string &&
+        data.updatedBy.size() > 0 &&
+        data.updatedBy.size() <= 128 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidStaffLogin(data) {
+      return data.keys().hasAll(['version', 'updatedAt']) &&
+        data.keys().hasOnly(['version', 'updatedAt']) &&
+        data.version is int &&
+        data.version >= 1 &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isPharmacist() {
+      return isOwner();
+    }
+
+    function isPatientOwner(patientId) {
+      return hasSession() && sessionData().phone == patientId;
+    }
+
+    function isValidConversation(data, patientId) {
+      return data.keys().hasAll([
+          'patientId',
+          'patientName',
+          'patientPhone',
+          'lastMessage',
+          'lastMessageType',
+          'lastMessageAt',
+          'unreadForPharmacist',
+          'unreadForPatient',
+          'status'
+        ]) &&
+        data.keys().hasOnly([
+          'patientId',
+          'patientName',
+          'patientPhone',
+          'lastMessage',
+          'lastMessageType',
+          'lastMessageAt',
+          'unreadForPharmacist',
+          'unreadForPatient',
+          'status'
+        ]) &&
+        data.patientId is string &&
+        data.patientId == patientId &&
+        data.patientName is string &&
+        data.patientName.size() > 0 &&
+        data.patientName.size() <= 120 &&
+        data.patientPhone is string &&
+        data.patientPhone.size() <= 40 &&
+        data.lastMessage is string &&
+        data.lastMessage.size() <= 2000 &&
+        data.lastMessageType in ['text', 'image', 'audio', 'voice', 'file', 'prescription'] &&
+        data.lastMessageAt is timestamp &&
+        data.lastMessageAt <= request.time &&
+        data.unreadForPharmacist is int &&
+        data.unreadForPharmacist >= 0 &&
+        data.unreadForPatient is int &&
+        data.unreadForPatient >= 0 &&
+        data.status in ['open', 'resolved'];
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll([
+          'senderId',
+          'senderRole',
+          'type',
+          'status',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'senderId',
+          'senderRole',
+          'type',
+          'text',
+          'caption',
+          'mediaUrl',
+          'mediaDuration',
+          'mediaName',
+          'mediaSize',
+          'mediaMimeType',
+          'chunkCount',
+          'waveform',
+          'prescriptionId',
+          'prescriptionStatus',
+          'thumbnailBase64',
+          'replyToMessageId',
+          'replyToSenderRole',
+          'replyToSenderName',
+          'replyToText',
+          'replyToType',
+          'repliedBy',
+          'repliedByName',
+          'status',
+          'createdAt'
+        ]) &&
+        data.senderId is string &&
+        data.senderId.size() > 0 &&
+        data.senderId.size() <= 128 &&
+        data.senderRole in ['patient', 'pharmacist'] &&
+        data.type in ['text', 'image', 'audio', 'voice', 'file', 'prescription'] &&
+        (!('text' in data) || (data.text is string && data.text.size() <= 2000)) &&
+        (!('caption' in data) || (data.caption is string && data.caption.size() <= 2000)) &&
+        (!('mediaUrl' in data) || (data.mediaUrl is string && data.mediaUrl.size() <= 2048 && !data.mediaUrl.matches('data:.*'))) &&
+        (!('mediaDuration' in data) || (data.mediaDuration is int && data.mediaDuration >= 0)) &&
+        (!('mediaName' in data) || (data.mediaName is string && data.mediaName.size() <= 255)) &&
+        (!('mediaSize' in data) || (data.mediaSize is int && data.mediaSize >= 0 && (data.type != 'file' || data.mediaSize <= 52428800))) &&
+        (!('mediaMimeType' in data) || (data.mediaMimeType is string && data.mediaMimeType.size() <= 128)) &&
+        (!('chunkCount' in data) || (data.chunkCount is int && data.chunkCount >= 1)) &&
+        (!('waveform' in data) || (data.waveform is list && data.waveform.size() <= 64)) &&
+        (!('prescriptionId' in data) || (data.prescriptionId is string && data.prescriptionId.size() > 0 && data.prescriptionId.size() <= 128)) &&
+        (!('prescriptionStatus' in data) || (data.prescriptionStatus is string && data.prescriptionStatus in ['new', 'reviewing', 'ready', 'delivered'])) &&
+        (!('thumbnailBase64' in data) || (data.thumbnailBase64 is string && data.thumbnailBase64.size() <= 80000)) &&
+        (!('replyToMessageId' in data) || (data.replyToMessageId is string && data.replyToMessageId.size() > 0 && data.replyToMessageId.size() <= 128)) &&
+        (!('replyToSenderRole' in data) || data.replyToSenderRole in ['patient', 'pharmacist']) &&
+        (!('replyToSenderName' in data) || (data.replyToSenderName is string && data.replyToSenderName.size() <= 120)) &&
+        (!('replyToText' in data) || (data.replyToText is string && data.replyToText.size() <= 240)) &&
+        (!('replyToType' in data) || data.replyToType in ['text', 'image', 'audio', 'voice', 'file', 'prescription']) &&
+        (!('repliedBy' in data) || (data.repliedBy is string && data.repliedBy.size() <= 128)) &&
+        (!('repliedByName' in data) || (data.repliedByName is string && data.repliedByName.size() <= 120)) &&
+        (data.type != 'text' || (('text' in data) && data.text.size() > 0)) &&
+        (
+          data.type == 'text' ||
+          (('mediaUrl' in data) && data.mediaUrl.size() > 0) ||
+          (data.type in ['voice', 'audio'] && ('chunkCount' in data) && data.chunkCount >= 1) ||
+          (data.type == 'prescription' && ('prescriptionId' in data) && data.prescriptionId.size() > 0)
+        ) &&
+        data.status in ['sending', 'sent', 'read'] &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time;
+    }
+
+    function isValidVoiceChunk(data) {
+      return data.keys().hasAll(['index', 'data', 'senderId', 'createdAt']) &&
+        data.keys().hasOnly(['index', 'data', 'senderId', 'createdAt']) &&
+        data.index is int &&
+        data.index >= 0 &&
+        data.data is string &&
+        data.data.size() > 0 &&
+        data.data.size() <= 524288 &&
+        data.senderId is string &&
+        data.senderId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time;
+    }
+
+    match /staff/{uid} {
+      allow get: if isOwner() || (isSignedIn() && request.auth.uid == uid);
+      allow list: if isOwner();
+      allow create, update: if isOwner() &&
+        isValidId(uid) &&
+        isValidStaffDoc(request.resource.data);
+      allow delete: if isOwner();
+    }
+
+    // Minimal version lookup for staff login (`{ version, updatedAt }` only — no PII, no list).
+    match /staffLogin/{phoneHash} {
+      allow get: if isValidId(phoneHash);
+      allow list: if false;
+      allow create, update: if isOwner() &&
+        isValidId(phoneHash) &&
+        isValidStaffLogin(request.resource.data);
+      allow delete: if isOwner();
+    }
+
+    match /chatSessions/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow create, update: if isSignedIn() &&
+        request.auth.uid == uid &&
+        isValidSession(request.resource.data, uid);
+      allow delete: if isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /chats/{patientId} {
+      allow get: if isPatientOwner(patientId) || hasStaffPerm('chat_view');
+      allow list: if hasStaffPerm('chat_view');
+      allow create: if isPatientOwner(patientId) &&
+        isValidId(patientId) &&
+        isValidConversation(request.resource.data, patientId);
+      allow update: if isValidConversation(request.resource.data, patientId) &&
+        request.resource.data.patientId == resource.data.patientId &&
+        (
+          isPatientOwner(patientId) ||
+          (
+            hasStaffPerm('chat_reply') &&
+            request.resource.data.patientName == resource.data.patientName &&
+            request.resource.data.patientPhone == resource.data.patientPhone
+          )
+        );
+      allow delete: if isPatientOwner(patientId);
+
+      match /messages/{messageId} {
+        allow read: if isPatientOwner(patientId) || hasStaffPerm('chat_view');
+        allow create: if isValidId(messageId) &&
+          isValidMessage(request.resource.data) &&
+          (
+            (request.resource.data.senderRole == 'patient' &&
+              request.resource.data.senderId == request.auth.uid &&
+              isPatientOwner(patientId)) ||
+            (request.resource.data.senderRole == 'pharmacist' &&
+              request.resource.data.senderId == request.auth.uid &&
+              hasStaffPerm('chat_reply'))
+          );
+        // 1. Soft-delete ("Delete for everyone"): strictly sender-only
+        allow update: if request.resource.data.senderRole == resource.data.senderRole &&
+          request.resource.data.type == resource.data.type &&
+          request.resource.data.keys().hasOnly(['senderId', 'senderRole', 'type', 'status', 'createdAt', 'deleted', 'deletedAt']) &&
+          !('deleted' in resource.data && resource.data.deleted == true) &&
+          request.resource.data.deleted == true &&
+          request.resource.data.deletedAt is timestamp &&
+          request.resource.data.deletedAt <= request.time &&
+          request.resource.data.senderId == resource.data.senderId &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.status == resource.data.status &&
+          (
+            (resource.data.senderRole == 'patient' && isPatientOwner(patientId)) ||
+            (resource.data.senderRole == 'pharmacist' && hasStaffPerm('chat_reply'))
+          );
+
+        // 2. Read receipts and sending -> sent finalization
+        allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+          request.resource.data.status in ['sent', 'read'] &&
+          (
+            (resource.data.senderRole == 'pharmacist' &&
+              request.resource.data.status == 'read' &&
+              isPatientOwner(patientId)) ||
+            (resource.data.senderRole == 'patient' &&
+              request.resource.data.status == 'read' &&
+              hasStaffPerm('chat_reply')) ||
+            (resource.data.senderRole == 'patient' &&
+              resource.data.status == 'sending' &&
+              request.resource.data.status == 'sent' &&
+              isPatientOwner(patientId)) ||
+            (resource.data.senderRole == 'pharmacist' &&
+              resource.data.status == 'sending' &&
+              request.resource.data.status == 'sent' &&
+              hasStaffPerm('chat_reply'))
+          );
+
+        // 3. Pharmacist or authorized staff updating prescription card status
+        allow update: if resource.data.type == 'prescription' &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['prescriptionStatus', 'status']) &&
+          (!('prescriptionStatus' in request.resource.data) ||
+            request.resource.data.prescriptionStatus in ['new', 'reviewing', 'ready', 'delivered']) &&
+          request.resource.data.status in ['sending', 'sent', 'read'] &&
+          (hasStaffPerm('prescriptions') || hasStaffPerm('chat_reply'));
+
+        // 4. Updating metadata while still in 'sending' upload state
+        allow update: if resource.data.status == 'sending' &&
+          request.resource.data.status == 'sending' &&
+          request.resource.data.senderRole == resource.data.senderRole &&
+          request.resource.data.type == resource.data.type &&
+          request.resource.data.senderId == request.auth.uid &&
+          isValidMessage(request.resource.data) &&
+          (
+            (resource.data.senderRole == 'patient' && isPatientOwner(patientId)) ||
+            (resource.data.senderRole == 'pharmacist' && hasStaffPerm('chat_reply'))
+          );
+        allow delete: if (isPatientOwner(patientId) &&
+            (resource.data.senderRole == 'patient' ||
+              !exists(/databases/$(database)/documents/chats/$(patientId)))) ||
+          (hasStaffPerm('chat_reply') && resource.data.senderRole == 'pharmacist');
+
+        match /chunks/{chunkIndex} {
+          allow read: if isPatientOwner(patientId) || hasStaffPerm('chat_view');
+          allow create, update: if isValidId(chunkIndex) &&
+            isValidVoiceChunk(request.resource.data) &&
+            (isPatientOwner(patientId) || hasStaffPerm('chat_reply'));
+          allow delete: if (isPatientOwner(patientId) &&
+              (!exists(/databases/$(database)/documents/chats/$(patientId)) ||
+                get(/databases/$(database)/documents/chats/$(patientId)/messages/$(messageId)).data.senderRole == 'patient')) ||
+            (hasStaffPerm('chat_reply') &&
+              get(/databases/$(database)/documents/chats/$(patientId)/messages/$(messageId)).data.senderRole == 'pharmacist');
+        }
+      }
+    }
+
+    function isValidPromotion(data, promoId) {
+      return data.keys().hasAll(['id', 'title', 'price', 'order', 'active', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'title',
+          'imageUrl',
+          'imageBase64',
+          'placeholderType',
+          'price',
+          'oldPrice',
+          'label',
+          'productId',
+          'order',
+          'active',
+          'createdAt'
+        ]) &&
+        data.id is string &&
+        data.id == promoId &&
+        data.title is string &&
+        data.title.size() >= 1 &&
+        data.title.size() <= 200 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 2048)) &&
+        (!('imageBase64' in data) || (data.imageBase64 is string && data.imageBase64.size() <= 400000)) &&
+        (!('placeholderType' in data) || (data.placeholderType is string && data.placeholderType in ['', 'sunscreen', 'shampoo', 'cream', 'serum', 'set', 'medicine'])) &&
+        (data.price is int || data.price is float) &&
+        data.price >= 0 &&
+        (!('oldPrice' in data) || data.oldPrice == null || ((data.oldPrice is int || data.oldPrice is float) && data.oldPrice >= 0)) &&
+        (!('label' in data) || (data.label is string && data.label.size() <= 60)) &&
+        (!('productId' in data) || data.productId == null || (data.productId is int && data.productId >= 0)) &&
+        data.order is int &&
+        data.order >= 0 &&
+        data.active is bool &&
+        data.createdAt is timestamp;
+    }
+
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow create, update: if hasStaffPerm('offers') &&
+        isValidId(promoId) &&
+        isValidPromotion(request.resource.data, promoId);
+      allow delete: if hasStaffPerm('offers');
+    }
+
+    function isPrescriptionOwner(data) {
+      return isSignedIn() && (
+        (('uid' in data) && data.uid == request.auth.uid) ||
+        (hasSession() && ('patientId' in data) && sessionData().phone == data.patientId) ||
+        (hasSession() && ('phone' in data) && sessionData().phone == data.phone)
+      );
+    }
+
+    function isValidPrescription(data) {
+      return data.keys().hasAll([
+          'uid',
+          'patientId',
+          'name',
+          'phone',
+          'address',
+          'notes',
+          'status',
+          'chunksPath',
+          'chunkCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'patientId',
+          'name',
+          'phone',
+          'address',
+          'notes',
+          'status',
+          'chunksPath',
+          'chunkCount',
+          'thumbnailBase64',
+          'imageMimeType',
+          'imageSize',
+          'imageWidth',
+          'imageHeight',
+          'chatMessageId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.patientId is string &&
+        data.patientId.size() >= 3 &&
+        data.patientId.size() <= 40 &&
+        data.name is string &&
+        data.name.size() >= 1 &&
+        data.name.size() <= 120 &&
+        data.phone is string &&
+        data.phone.size() >= 3 &&
+        data.phone.size() <= 40 &&
+        data.address is string &&
+        data.address.size() <= 300 &&
+        data.notes is string &&
+        data.notes.size() <= 250 &&
+        data.status in ['new', 'reviewing', 'ready', 'delivered'] &&
+        data.chunksPath is string &&
+        data.chunksPath.size() >= 1 &&
+        data.chunksPath.size() <= 256 &&
+        data.chunkCount is int &&
+        data.chunkCount >= 1 &&
+        data.chunkCount <= 40 &&
+        (!('thumbnailBase64' in data) || (data.thumbnailBase64 is string && data.thumbnailBase64.size() <= 80000)) &&
+        (!('imageMimeType' in data) || (data.imageMimeType is string && data.imageMimeType.size() <= 64)) &&
+        (!('imageSize' in data) || (data.imageSize is int && data.imageSize >= 0 && data.imageSize <= 5242880)) &&
+        (!('imageWidth' in data) || (data.imageWidth is int && data.imageWidth >= 0 && data.imageWidth <= 4096)) &&
+        (!('imageHeight' in data) || (data.imageHeight is int && data.imageHeight >= 0 && data.imageHeight <= 4096)) &&
+        (!('chatMessageId' in data) || (data.chatMessageId is string && data.chatMessageId.size() <= 128)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidPrescriptionChunk(data) {
+      return data.keys().hasAll(['index', 'data', 'senderId', 'patientId', 'createdAt']) &&
+        data.keys().hasOnly(['index', 'data', 'senderId', 'patientId', 'createdAt']) &&
+        data.index is int &&
+        data.index >= 0 &&
+        data.index < 40 &&
+        data.data is string &&
+        data.data.size() > 0 &&
+        data.data.size() <= 524288 &&
+        data.senderId is string &&
+        data.senderId == request.auth.uid &&
+        data.patientId is string &&
+        data.patientId.size() >= 3 &&
+        data.patientId.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time;
+    }
+
+    match /prescriptions/{prescriptionId} {
+      allow get, list: if hasStaffPerm('prescriptions') || isPrescriptionOwner(resource.data);
+      allow create: if isSignedIn() &&
+        isValidId(prescriptionId) &&
+        isValidPrescription(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        isPrescriptionOwner(request.resource.data);
+      allow update: if isValidPrescription(request.resource.data) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.patientId == resource.data.patientId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (hasStaffPerm('prescriptions') || isPrescriptionOwner(resource.data));
+      allow delete: if hasStaffPerm('prescriptions') || isPrescriptionOwner(resource.data);
+
+      match /chunks/{chunkIndex} {
+        allow read: if hasStaffPerm('prescriptions') ||
+          (isSignedIn() &&
+            exists(/databases/$(database)/documents/prescriptions/$(prescriptionId)) &&
+            isPrescriptionOwner(get(/databases/$(database)/documents/prescriptions/$(prescriptionId)).data)) ||
+          (isSignedIn() && ('senderId' in resource.data) && resource.data.senderId == request.auth.uid) ||
+          (hasSession() && ('patientId' in resource.data) && sessionData().phone == resource.data.patientId);
+        allow create, update: if isSignedIn() &&
+          isValidId(chunkIndex) &&
+          isValidPrescriptionChunk(request.resource.data) &&
+          (request.resource.data.senderId == request.auth.uid || isPatientOwner(request.resource.data.patientId));
+        allow delete: if (isSignedIn() && ('senderId' in resource.data) && resource.data.senderId == request.auth.uid) ||
+          hasStaffPerm('prescriptions');
+      }
+    }
+
+    function isValidUserDoc(data, uid) {
+      return data.keys().hasAll(['uid', 'gender', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'gender', 'updatedAt']) &&
+        data.uid is string &&
+        data.uid == uid &&
+        data.gender is string &&
+        data.gender in ['female', 'male', 'unknown'] &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null &&
+        request.auth.uid == uid &&
+        isValidUserDoc(request.resource.data, uid);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+
+      // Private owner-only daily tracking data (including any subcollections).
+      // Pharmacist and team accounts have no access.
+      match /dailyTracking/{doc=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+
+      // Private owner-only Women's Health data (including any subcollections).
+      // Gender guard is enforced inside the app; pharmacist and team accounts have no access.
+      match /womenHealth/{doc=**} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+
+      // Private owner-only Water Tracker data (config + daily logs).
+      // Enforces minimum daily goal >= 3.0L, intake cap <= goal + 2.0L, and 3 valid HH:mm reminder times.
+      match /waterTracker/{docId} {
+        allow get: if isSignedIn() && request.auth.uid == uid && isValidId(docId);
+        allow list: if isSignedIn() && request.auth.uid == uid;
+        allow create: if isSignedIn() &&
+          request.auth.uid == uid &&
+          isValidId(docId) &&
+          (
+            isValidWaterConfig(request.resource.data, uid, docId) ||
+            isValidWaterDailyLog(request.resource.data, uid, docId)
+          );
+        allow update: if isSignedIn() &&
+          request.auth.uid == uid &&
+          isValidId(docId) &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.docType == resource.data.docType &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          (
+            (
+              isValidWaterConfig(request.resource.data, uid, docId) &&
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'dailyGoalLiters',
+                'remindersEnabled',
+                'reminderTimes',
+                'updatedAt'
+              ])
+            ) ||
+            (
+              isValidWaterDailyLog(request.resource.data, uid, docId) &&
+              request.resource.data.date == resource.data.date &&
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                'goalLiters',
+                'intakeLiters',
+                'entries',
+                'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isSignedIn() && request.auth.uid == uid && isValidId(docId);
+      }
+
+      // Private owner-only favorite medicines data ("My Medicines / أدويتي").
+      // Strictly owner-only read/write by authenticated UID or logged-in account session;
+      // pharmacist and other users have zero access to a patient's favorites.
+      match /favoriteMedicines/{favoriteId} {
+        allow get, list: if isFavoriteOwner(uid);
+        allow create, update: if isFavoriteOwner(uid) &&
+          isValidId(favoriteId) &&
+          isValidFavoriteMedicine(request.resource.data, uid);
+        allow delete: if isFavoriteOwner(uid);
+      }
+
+      // Owner-only Terms & Conditions acceptance record ("Approved ✓" stamp).
+      match /termsAcceptance/{docId} {
+        allow get: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null &&
+          request.auth.uid == uid &&
+          isValidId(docId) &&
+          request.resource.data.keys().hasAll(['accepted', 'date', 'timestamp']) &&
+          request.resource.data.keys().hasOnly(['accepted', 'date', 'uid', 'timestamp']) &&
+          request.resource.data.accepted is bool &&
+          request.resource.data.date is string &&
+          request.resource.data.date.size() <= 60 &&
+          (!('uid' in request.resource.data) || request.resource.data.uid == uid) &&
+          request.resource.data.timestamp is timestamp &&
+          request.resource.data.timestamp <= request.time;
+        allow delete: if false;
+      }
+    }
+
+    function isValidWaterTime(val) {
+      return val is string &&
+        val.size() == 5 &&
+        val.matches('^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$');
+    }
+
+    function isValidWaterConfig(data, uid, docId) {
+      return docId == 'config' &&
+        data.keys().hasAll([
+          'docType',
+          'uid',
+          'dailyGoalLiters',
+          'remindersEnabled',
+          'reminderTimes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'docType',
+          'uid',
+          'dailyGoalLiters',
+          'remindersEnabled',
+          'reminderTimes',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.docType == 'water_config' &&
+        data.uid is string &&
+        data.uid == uid &&
+        (data.dailyGoalLiters is int || data.dailyGoalLiters is float) &&
+        data.dailyGoalLiters >= 3.0 &&
+        data.dailyGoalLiters <= 10.0 &&
+        data.remindersEnabled is bool &&
+        data.reminderTimes is list &&
+        data.reminderTimes.size() == 3 &&
+        isValidWaterTime(data.reminderTimes[0]) &&
+        isValidWaterTime(data.reminderTimes[1]) &&
+        isValidWaterTime(data.reminderTimes[2]) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidWaterDailyLog(data, uid, docId) {
+      return data.keys().hasAll([
+          'docType',
+          'uid',
+          'date',
+          'goalLiters',
+          'intakeLiters',
+          'entries',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'docType',
+          'uid',
+          'date',
+          'goalLiters',
+          'intakeLiters',
+          'entries',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.docType == 'water_daily_log' &&
+        data.uid is string &&
+        data.uid == uid &&
+        data.date is string &&
+        data.date.size() == 10 &&
+        data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        docId == ('day_' + data.date) &&
+        (data.goalLiters is int || data.goalLiters is float) &&
+        data.goalLiters >= 3.0 &&
+        data.goalLiters <= 10.0 &&
+        (data.intakeLiters is int || data.intakeLiters is float) &&
+        data.intakeLiters >= 0.0 &&
+        data.intakeLiters <= (data.goalLiters + 2.0) &&
+        data.entries is list &&
+        data.entries.size() <= 30 &&
+        (
+          data.entries.size() == 0 ||
+          ((data.entries[0] is int || data.entries[0] is float) && data.entries[0] > 0.0 && data.entries[0] <= 3.0)
+        ) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isFavoriteOwner(ownerId) {
+      return isSignedIn() && (
+        request.auth.uid == ownerId ||
+        isPatientOwner(ownerId)
+      );
+    }
+
+    function isValidFavoriteMedicine(data, uid) {
+      return data.keys().hasAll([
+          'productId',
+          'uid',
+          'nameAr',
+          'nameEn',
+          'price',
+          'section',
+          'addedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'productId',
+          'stableKey',
+          'uid',
+          'nameAr',
+          'nameEn',
+          'categoryAr',
+          'categoryEn',
+          'activeIngredient',
+          'dosageForm',
+          'strength',
+          'price',
+          'imageUrl',
+          'section',
+          'addedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == uid &&
+        data.productId is int &&
+        data.productId > 0 &&
+        (!('stableKey' in data) || (data.stableKey is string && data.stableKey.size() <= 200)) &&
+        data.nameAr is string &&
+        data.nameAr.size() <= 200 &&
+        data.nameEn is string &&
+        data.nameEn.size() <= 200 &&
+        (!('categoryAr' in data) || (data.categoryAr is string && data.categoryAr.size() <= 150)) &&
+        (!('categoryEn' in data) || (data.categoryEn is string && data.categoryEn.size() <= 150)) &&
+        (!('activeIngredient' in data) || (data.activeIngredient is string && data.activeIngredient.size() <= 200)) &&
+        (!('dosageForm' in data) || (data.dosageForm is string && data.dosageForm.size() <= 100)) &&
+        (!('strength' in data) || (data.strength is string && data.strength.size() <= 100)) &&
+        (data.price is int || data.price is float) &&
+        data.price >= 0 &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 2048)) &&
+        data.section is string &&
+        data.section.size() <= 40 &&
+        data.addedAt is timestamp &&
+        data.addedAt <= request.time;
+    }
+
+    function isOrderOwner(data) {
+      return isSignedIn() && (
+        (('uid' in data) && data.uid == request.auth.uid) ||
+        (hasSession() && ('patientId' in data) && sessionData().phone == data.patientId) ||
+        (hasSession() && ('phone' in data) && sessionData().phone == data.phone)
+      );
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'uid',
+          'patientId',
+          'orderNumber',
+          'customerName',
+          'phone',
+          'address',
+          'paymentMethod',
+          'fulfillment',
+          'status',
+          'subtotal',
+          'deliveryFee',
+          'totalAmount',
+          'itemsJson',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'patientId',
+          'localOrderId',
+          'orderNumber',
+          'customerName',
+          'phone',
+          'address',
+          'paymentMethod',
+          'fulfillment',
+          'status',
+          'subtotal',
+          'deliveryFee',
+          'totalAmount',
+          'itemsJson',
+          'items',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid.size() > 0 &&
+        data.uid.size() <= 128 &&
+        data.patientId is string &&
+        data.patientId.size() >= 3 &&
+        data.patientId.size() <= 40 &&
+        (!('localOrderId' in data) || (data.localOrderId is int && data.localOrderId >= 0)) &&
+        data.orderNumber is string &&
+        data.orderNumber.size() >= 1 &&
+        data.orderNumber.size() <= 40 &&
+        data.customerName is string &&
+        data.customerName.size() >= 1 &&
+        data.customerName.size() <= 120 &&
+        data.phone is string &&
+        data.phone.size() >= 3 &&
+        data.phone.size() <= 40 &&
+        data.address is string &&
+        data.address.size() <= 300 &&
+        data.paymentMethod in ['cod', 'card'] &&
+        data.fulfillment in ['delivery', 'pickup'] &&
+        (data.fulfillment != 'delivery' || data.address.size() >= 4) &&
+        data.status in ['received', 'on_the_way', 'ready_for_pickup'] &&
+        (data.subtotal is int || data.subtotal is float) &&
+        data.subtotal >= 0 &&
+        (data.deliveryFee is int || data.deliveryFee is float) &&
+        data.deliveryFee >= 0 &&
+        (data.totalAmount is int || data.totalAmount is float) &&
+        data.totalAmount >= 0 &&
+        data.itemsJson is string &&
+        data.itemsJson.size() >= 2 &&
+        data.itemsJson.size() <= 32000 &&
+        (!('items' in data) || (data.items is list && data.items.size() <= 200)) &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /orders/{orderId} {
+      allow get, list: if hasStaffPerm('orders') || hasStaffPerm('reports') || isOrderOwner(resource.data);
+      allow create: if isSignedIn() &&
+        isValidId(orderId) &&
+        isValidOrder(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.status == 'received' &&
+        isOrderOwner(request.resource.data);
+      allow update: if hasStaffPerm('orders') &&
+        isValidOrder(request.resource.data) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        (
+          (resource.data.fulfillment == 'delivery' && request.resource.data.status == 'on_the_way') ||
+          (resource.data.fulfillment == 'pickup' && request.resource.data.status == 'ready_for_pickup')
+        );
+      allow delete: if false;
+    }
+  }
+}
+
+

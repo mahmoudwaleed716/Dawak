@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip12"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg12" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="56%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#07223B"/>
+    </radialGradient>
+    <linearGradient id="shield12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip12)">
+    <rect width="128" height="128" fill="url(#bg12)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.17"/>
+    <ellipse cx="64" cy="107" rx="28" ry="6" fill="#04162E" opacity="0.4"/>
+    <!-- Pharmacy Care Shield -->
+    <path d="M64,23 L96,35 V62 C96,83 82,97 64,105 C46,97 32,83 32,62 V35 Z" fill="url(#shield12)" stroke="#67E8F9" stroke-width="2"/>
+    <!-- Inner Turquoise Accent -->
+    <path d="M64,31 L88,40 V61 C88,77 77,89 64,95 C51,89 40,77 40,61 V40 Z" fill="#0EA5E9" opacity="0.16"/>
+    <!-- Stethoscope Heart + Cross Motif -->
+    <path d="M64,50 V74 M52,62 H76" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+    <path d="M64,50 V74 M52,62 H76" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Leaf Accent -->
+    <path d="M77,37 C85,37 89,43 87,51 C79,51 75,45 77,37 Z" fill="#14B8A6"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="2.5"/>
+</svg>

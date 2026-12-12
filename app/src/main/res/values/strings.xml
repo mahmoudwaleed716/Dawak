@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Dawak</string>
+    <string name="notification_channel_name">Dawak Pharmacy Updates</string>
+    <string name="notification_channel_desc">Order status updates, prescription reviews, and service confirmations</string>
+    <string name="med_notification_channel_name">Medication reminders</string>
+    <string name="med_notification_channel_desc">Scheduled dose alerts, follow-ups, and refill notifications</string>
+    <string name="daily_tip_channel_name">Daily health tip</string>
+    <string name="daily_tip_channel_desc">One short daily wellness and medicine-safety tip</string>
+    <string name="water_reminder_channel_name">Water reminder</string>
+    <string name="water_reminder_channel_desc">Gentle hydration reminders during daytime hours</string>
+    <string name="care_landing_title">Care</string>
+    <string name="care_landing_subtitle">Choose your world and touch the orb</string>
+    <string name="care_hair_title">Hair Care</string>
+    <string name="care_hair_subtitle">Shampoo · Oils · Serum</string>
+    <string name="care_skin_title">Skin Care</string>
+    <string name="care_skin_subtitle">Cleanser · Moisturizer · SPF</string>
+    <string name="care_body_title">Body Care</string>
+    <string name="care_body_subtitle">Lotion · Creams</string>
+    <string name="care_shop_now">Shop Now ›</string>
+    <string name="care_section_label">Care Section</string>
+    <string name="care_short_hair">Hair</string>
+    <string name="care_short_skin">Skin</string>
+    <string name="care_short_body">Body</string>
+    <string name="care_search_hair_hint">Search in Hair products…</string>
+    <string name="care_search_skin_hint">Search in Skin products…</string>
+    <string name="care_search_body_hint">Search in Body products…</string>
+</resources>

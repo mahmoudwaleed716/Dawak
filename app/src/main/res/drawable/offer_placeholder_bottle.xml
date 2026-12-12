@@ -1,0 +1,95 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+
+    <!-- Pump nozzle & cap -->
+    <path
+        android:pathData="M39,10 H62 A3,3 0 0,1 65,13 V14.5 A2.5,2.5 0 0,1 62.5,17 H53 V19.5 H43 V17 H39 A2.5,2.5 0 0,1 36.5,14.5 V12.5 A2.5,2.5 0 0,1 39,10 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="36"
+                android:startY="10"
+                android:endX="65"
+                android:endY="19"
+                android:startColor="#4EE0FF"
+                android:endColor="#0F98E8" />
+        </aapt:attr>
+    </path>
+
+    <!-- White pump collar / stem -->
+    <path
+        android:pathData="M44,19 H52 V24 H44 Z"
+        android:fillColor="#D9EEFF" />
+    <path
+        android:pathData="M39,23.5 H57 A2.5,2.5 0 0,1 59.5,26 V28.5 H36.5 V26 A2.5,2.5 0 0,1 39,23.5 Z"
+        android:fillColor="#EEF7FF" />
+
+    <!-- Bottle body -->
+    <path
+        android:pathData="M35,28.5 H61 C67.5,28.5 72,33.5 72,40 V78 C72,83.5 67.5,88 62,88 H34 C28.5,88 24,83.5 24,78 V40 C24,33.5 28.5,28.5 35,28.5 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#64D2FF"
+        android:strokeAlpha="0.55">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="28"
+                android:endX="66"
+                android:endY="88"
+                android:startColor="#20A4EE"
+                android:centerColor="#0E78CA"
+                android:endColor="#084D96" />
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle vertical glass highlight on left -->
+    <path
+        android:pathData="M28.5,39 C28.5,35.5 31,33.5 34.5,33.5 V82.5 C31,82.5 28.5,80.5 28.5,77 Z"
+        android:fillColor="#9CE4FF"
+        android:fillAlpha="0.22" />
+
+    <!-- Frosted teal front label -->
+    <path
+        android:pathData="M34,42.5 H62 A6,6 0 0,1 68,48.5 V72.5 A6,6 0 0,1 62,78.5 H34 A6,6 0 0,1 28,72.5 V48.5 A6,6 0 0,1 34,42.5 Z"
+        android:fillAlpha="0.90"
+        android:strokeWidth="0.9"
+        android:strokeColor="#7AEBFF"
+        android:strokeAlpha="0.45">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="42"
+                android:endX="68"
+                android:endY="79"
+                android:startColor="#1EBAD2"
+                android:endColor="#0D809B" />
+        </aapt:attr>
+    </path>
+
+    <!-- Centered mint leaf / drop -->
+    <path
+        android:pathData="M48,51.5 C52.2,55.8 54.4,59.8 54.4,63.3 C54.4,67.0 51.5,69.8 48,69.8 C44.5,69.8 41.6,67.0 41.6,63.3 C41.6,59.8 43.8,55.8 48,51.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="48"
+                android:startY="51.5"
+                android:endX="48"
+                android:endY="69.8"
+                android:startColor="#95FDE3"
+                android:endColor="#41DFB8" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M48,55.5 V67.2"
+        android:strokeWidth="1.2"
+        android:strokeColor="#E2FFF7"
+        android:strokeAlpha="0.55"
+        android:strokeLineCap="round" />
+</vector>

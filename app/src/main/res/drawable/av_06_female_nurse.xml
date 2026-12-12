@@ -1,0 +1,135 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="45"
+                    android:centerY="36"
+                    android:gradientRadius="94"
+                    android:startColor="#38BDF8"
+                    android:centerColor="#0E7490"
+                    android:endColor="#08243E" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M4,24 A40,22 0 1,0 84,24 A40,22 0 1,0 4,24 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.16" />
+        <!-- Back Hair -->
+        <path
+            android:pathData="M36,48 C34,68 38,85 46,92 L82,92 C90,85 94,68 92,48 Z"
+            android:fillColor="#173053" />
+        <!-- Scrubs -->
+        <path android:pathData="M23,128 C25,99 39,87 64,87 C89,87 103,99 105,128 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="64"
+                    android:startY="87"
+                    android:endX="64"
+                    android:endY="128"
+                    android:startColor="#06B6D4"
+                    android:endColor="#0E7490" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M51,88 L64,109 L77,88 L72,87 L64,100 L56,87 Z"
+            android:fillColor="#A5F3FC" />
+        <!-- Neck -->
+        <path
+            android:pathData="M57,75 H71 V89 H57 Z"
+            android:fillColor="#EBB690" />
+        <!-- Head -->
+        <path android:pathData="M64,36 C75,36 84,45 84,56 V60 C84,71 75,80 64,80 C53,80 44,71 44,60 V56 C44,45 53,36 64,36 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="44"
+                    android:startY="36"
+                    android:endX="84"
+                    android:endY="80"
+                    android:startColor="#FFE4CD"
+                    android:endColor="#F2BF99" />
+            </aapt:attr>
+        </path>
+        <!-- Nurse Cap -->
+        <path
+            android:pathData="M46,32 L51,19 C53,16 75,16 77,19 L82,32 Z"
+            android:strokeColor="#BAE6FD"
+            android:strokeWidth="1.3">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="64"
+                    android:startY="16"
+                    android:endX="64"
+                    android:endY="32"
+                    android:startColor="#FFFFFF"
+                    android:endColor="#DFF4FF" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M61,23 H67 M64,20 V26"
+            android:strokeColor="#0284C7"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round" />
+        <!-- Front Hair -->
+        <path
+            android:pathData="M43,50 C43,35 53,28 65,28 C77,28 85,36 85,50 C79,40 72,37 64,37 C55,37 49,42 43,50 Z"
+            android:fillColor="#1E3A5F" />
+        <!-- Eyes -->
+        <path
+            android:pathData="M50,51 Q54,48.5 58,51"
+            android:strokeColor="#163052"
+            android:strokeWidth="1.9"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M70,51 Q74,48.5 78,51"
+            android:strokeColor="#163052"
+            android:strokeWidth="1.9"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M51.4,56 A2.6,2.6 0 1,0 56.6,56 A2.6,2.6 0 1,0 51.4,56 Z"
+            android:fillColor="#0F2747" />
+        <path
+            android:pathData="M71.4,56 A2.6,2.6 0 1,0 76.6,56 A2.6,2.6 0 1,0 71.4,56 Z"
+            android:fillColor="#0F2747" />
+        <path
+            android:pathData="M54.1,55 A0.9,0.9 0 1,0 55.9,55 A0.9,0.9 0 1,0 54.1,55 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M74.1,55 A0.9,0.9 0 1,0 75.9,55 A0.9,0.9 0 1,0 74.1,55 Z"
+            android:fillColor="#FFFFFF" />
+        <!-- Cheeks & Smile -->
+        <path
+            android:pathData="M45,62.5 A4,2.2 0 1,0 53,62.5 A4,2.2 0 1,0 45,62.5 Z"
+            android:fillColor="#F4978E"
+            android:fillAlpha="0.4" />
+        <path
+            android:pathData="M75,62.5 A4,2.2 0 1,0 83,62.5 A4,2.2 0 1,0 75,62.5 Z"
+            android:fillColor="#F4978E"
+            android:fillAlpha="0.4" />
+        <path
+            android:pathData="M58,67 Q64,72 70,67"
+            android:strokeColor="#9A533D"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M43,108 A5,5 0 1,0 53,108 A5,5 0 1,0 43,108 Z"
+            android:fillColor="#2DD4BF"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5" />
+    </group>
+    <path
+        android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z"
+        android:strokeColor="#67E8F9"
+        android:strokeAlpha="0.6"
+        android:strokeWidth="2.5" />
+</vector>

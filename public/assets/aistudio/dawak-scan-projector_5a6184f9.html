@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawak – Prescription scan (Projector)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#020A2A}
+body{display:flex;align-items:center;justify-content:center;font-family:Cairo,sans-serif}
+.frame{width:390px;height:420px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#0A3BB0 0%,#062A85 32%,#03154D 68%,#020A2A 100%);touch-action:none}
+.beam{animation:bm 3s ease-in-out infinite}@keyframes bm{50%{opacity:.55}}
+.fr{transform-origin:195px 343px;animation:fr 3.6s ease-out infinite}
+.fr:nth-of-type(2){animation-delay:.9s}.fr:nth-of-type(3){animation-delay:1.8s}
+@keyframes fr{0%{transform:scale(.55);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.tw{animation:tw 2.4s ease-in-out infinite}.tw:nth-of-type(2n){animation-delay:1s}@keyframes tw{50%{opacity:.25}}
+#sph{transition:transform .12s ease-out;transform-origin:195px 205px}
+@media (prefers-reduced-motion:reduce){.beam,.fr,.tw{animation:none}}
+</style>
+</head>
+<body>
+<div class="frame" id="f">
+<svg id="art" width="390" height="420" viewBox="0 0 390 420" role="img" aria-label="Hologram projector"><defs><radialGradient id="g" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#3A7BEA"/><stop offset=".6" stop-color="#0B3AA8"/><stop offset="1" stop-color="#041A5C"/></radialGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19F0D0"/><stop offset=".35" stop-color="#7CC4FF"/><stop offset=".65" stop-color="#C79BFF"/><stop offset="1" stop-color="#FFC83D"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19F0D0"/><stop offset="1" stop-color="#1AA7F0"/></linearGradient><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#19F0D0" stop-opacity=".55"/><stop offset="1" stop-color="#19F0D0" stop-opacity="0"/></linearGradient><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse class="fr" cx="195" cy="343" rx="150" ry="33" fill="none" stroke="#19F0D0" stroke-width="2.5" opacity="0.9"/><ellipse class="fr" cx="195" cy="343" rx="125" ry="28" fill="none" stroke="#19F0D0" stroke-width="2.1" opacity="0.6"/><ellipse class="fr" cx="195" cy="343" rx="100" ry="22" fill="none" stroke="#19F0D0" stroke-width="1.7" opacity="0.4"/><ellipse class="fr" cx="195" cy="343" rx="75" ry="16" fill="none" stroke="#19F0D0" stroke-width="1.2999999999999998" opacity="0.25"/><ellipse cx="195" cy="343" rx="150" ry="33" fill="#19F0D0" opacity=".25" filter="url(#b)"/><path d="M65 343L97 225L293 225L325 343Z" fill="url(#beam)" class="beam"/><line x1="60" y1="217" x2="330" y2="217" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="227" x2="330" y2="227" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="237" x2="330" y2="237" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="247" x2="330" y2="247" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="257" x2="330" y2="257" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="267" x2="330" y2="267" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="277" x2="330" y2="277" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="287" x2="330" y2="287" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="297" x2="330" y2="297" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="307" x2="330" y2="307" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="317" x2="330" y2="317" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="327" x2="330" y2="327" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="337" x2="330" y2="337" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><line x1="60" y1="347" x2="330" y2="347" stroke="#7CC4FF" stroke-width="1" opacity=".08"/><circle cx="195" cy="205" r="100" fill="url(#g)"/><ellipse cx="167" cy="147" rx="52" ry="26" fill="#fff" opacity=".18" transform="rotate(-20 167 147)"/><circle cx="195" cy="205" r="99" fill="none" stroke="url(#h)" stroke-width="2.5"/><g transform="translate(183 147)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="14" r="3.5"/></g><text x="195" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Cairo,sans-serif">صوّر الروشتة</text><text x="195" y="246" text-anchor="middle" font-size="13" fill="#C5D6F5" font-family="Cairo,sans-serif">اضغط للمسح</text><path d="M70 86L71.98 93.02L79 95L71.98 96.98L70 104L68.02 96.98L61 95L68.02 93.02Z" class="tw" fill="#19F0D0" opacity="1"/><path d="M322 113L323.54 118.46L329 120L323.54 121.54L322 127L320.46 121.54L315 120L320.46 118.46Z" class="tw" fill="#FFC83D" opacity="1"/><path d="M335 292L336.76 298.24L343 300L336.76 301.76L335 308L333.24 301.76L327 300L333.24 298.24Z" class="tw" fill="#fff" opacity="0.8"/><path d="M58 274L59.32 278.68L64 280L59.32 281.32L58 286L56.68 281.32L52 280L56.68 278.68Z" class="tw" fill="#7CC4FF" opacity="1"/></svg>
+</div>
+<script>
+const f=document.getElementById('f');
+f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.getElementById('art').style.transform='perspective(800px) rotateX('+(-y*8)+'deg) rotateY('+(x*8)+'deg)'});
+f.addEventListener('pointerleave',()=>document.getElementById('art').style.transform='');
+f.addEventListener('click',()=>{f.style.filter='brightness(1.8)';setTimeout(()=>f.style.filter='',160)});
+</script>
+</body>
+</html>

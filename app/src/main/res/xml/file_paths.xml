@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="camera_captures"
+        path="camera/" />
+    <cache-path
+        name="chat_media"
+        path="chat_media/" />
+    <cache-path
+        name="chat_downloads"
+        path="chat_downloads/" />
+    <files-path
+        name="profile_photos"
+        path="profile_photos/" />
+</paths>

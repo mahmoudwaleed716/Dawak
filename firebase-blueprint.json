@@ -1,0 +1,386 @@
+{
+  "entities": {
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Maps a silent Firebase Anonymous Auth UID to the logged-in Dawak account phone and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phone": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["patient", "pharmacist"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phone", "name", "role", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "One pharmacist-patient chat conversation per patient (doc ID = normalized patient phone)",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "patientPhone": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "image", "audio", "voice", "file", "prescription"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadForPharmacist": { "type": "integer", "minimum": 0 },
+        "unreadForPatient": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["open", "resolved"] }
+      },
+      "required": [
+        "patientId",
+        "patientName",
+        "patientPhone",
+        "lastMessage",
+        "lastMessageType",
+        "lastMessageAt",
+        "unreadForPharmacist",
+        "unreadForPatient",
+        "status"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual chat message under /chats/{patientId}/messages/{messageId}",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["patient", "pharmacist"] },
+        "type": { "type": "string", "enum": ["text", "image", "audio", "voice", "file", "prescription"] },
+        "text": { "type": "string", "maxLength": 2000 },
+        "caption": { "type": "string", "maxLength": 2000 },
+        "mediaUrl": { "type": "string", "maxLength": 2048 },
+        "mediaDuration": { "type": "integer", "minimum": 0 },
+        "mediaName": { "type": "string", "maxLength": 255 },
+        "mediaSize": { "type": "integer", "minimum": 0, "maximum": 52428800 },
+        "mediaMimeType": { "type": "string", "maxLength": 128 },
+        "chunkCount": { "type": "integer", "minimum": 1 },
+        "prescriptionId": { "type": "string", "maxLength": 128 },
+        "prescriptionStatus": { "type": "string", "enum": ["new", "reviewing", "ready", "delivered"] },
+        "thumbnailBase64": { "type": "string", "maxLength": 80000 },
+        "replyToMessageId": { "type": "string", "maxLength": 128 },
+        "replyToSenderRole": { "type": "string", "enum": ["patient", "pharmacist"] },
+        "replyToSenderName": { "type": "string", "maxLength": 120 },
+        "replyToText": { "type": "string", "maxLength": 240 },
+        "replyToType": { "type": "string", "enum": ["text", "image", "audio", "voice", "file", "prescription"] },
+        "deleted": { "type": "boolean" },
+        "deletedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["sending", "sent", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderId",
+        "senderRole",
+        "type",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Pharmacist-managed promotion slide displayed on the Home screen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "imageBase64": { "type": "string", "maxLength": 400000 },
+        "placeholderType": { "type": "string", "enum": ["sunscreen", "shampoo", "cream", "serum", "set", "medicine"] },
+        "price": { "type": "number", "minimum": 0 },
+        "oldPrice": { "type": "number", "minimum": 0 },
+        "label": { "type": "string", "maxLength": 60 },
+        "productId": { "type": "integer", "minimum": 0 },
+        "order": { "type": "integer", "minimum": 0 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "price", "order", "active", "createdAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Patient prescription upload stored with chunked image data in Firestore (no Firebase Storage)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "patientId": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 250 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "ready", "delivered"] },
+        "chunksPath": { "type": "string", "maxLength": 256 },
+        "chunkCount": { "type": "integer", "minimum": 1, "maximum": 40 },
+        "thumbnailBase64": { "type": "string", "maxLength": 80000 },
+        "imageMimeType": { "type": "string", "maxLength": 64 },
+        "imageSize": { "type": "integer", "minimum": 0, "maximum": 5242880 },
+        "imageWidth": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "imageHeight": { "type": "integer", "minimum": 0, "maximum": 4096 },
+        "chatMessageId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "patientId",
+        "name",
+        "phone",
+        "address",
+        "notes",
+        "status",
+        "chunksPath",
+        "chunkCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrescriptionChunk": {
+      "title": "PrescriptionChunk",
+      "description": "Base64 image chunk (<= 500 KB) for a prescription photo under /prescriptions/{prescriptionId}/chunks/{chunkIndex}",
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer", "minimum": 0, "maximum": 39 },
+        "data": { "type": "string", "maxLength": 524288 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "patientId": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["index", "data", "senderId", "patientId", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only user profile metadata storing gender for server-side access checks",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "gender": { "type": "string", "enum": ["female", "male", "unknown"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "gender", "updatedAt"]
+    },
+    "DailyTrackingRecord": {
+      "title": "DailyTrackingRecord",
+      "description": "Private owner-only daily tracking records (blood sugar, blood pressure, weight, calories, vaccines, lab tests, prefs) under /users/{uid}/dailyTracking/{doc}",
+      "type": "object",
+      "properties": {
+        "docType": {
+          "type": "string",
+          "enum": ["blood_sugar", "blood_pressure", "weight", "calorie", "prefs", "vaccine", "lab_test"]
+        },
+        "uid": { "type": "string", "maxLength": 128 },
+        "valueMgDl": { "type": "number", "minimum": 10.0, "maximum": 1500.0 },
+        "context": { "type": "string", "enum": ["fasting", "post_meal", "bedtime", "random"] },
+        "systolic": { "type": "integer", "minimum": 30, "maximum": 350 },
+        "diastolic": { "type": "integer", "minimum": 20, "maximum": 250 },
+        "pulse": { "type": "integer", "minimum": 20, "maximum": 250 },
+        "weightKg": { "type": "number", "minimum": 10.0, "maximum": 500.0 },
+        "dateMillis": { "type": "integer", "minimum": 0 },
+        "mealType": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "foodName": { "type": "string", "maxLength": 200 },
+        "calories": { "type": "integer", "minimum": 0, "maximum": 20000 },
+        "dateStr": { "type": "string" },
+        "heightCm": { "type": "number", "minimum": 40.0, "maximum": 280.0 },
+        "goalWeightKg": { "type": "number", "minimum": 10.0, "maximum": 500.0 },
+        "dailyCalorieGoal": { "type": "integer", "minimum": 100, "maximum": 20000 },
+        "name": { "type": "string", "maxLength": 200 },
+        "result": { "type": "string", "maxLength": 300 },
+        "date": { "type": "string" },
+        "nextDueDate": { "type": "string" },
+        "timestampMillis": { "type": "integer", "minimum": 0 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "uid", "createdAt", "updatedAt"]
+    },
+    "WomenHealthRecord": {
+      "title": "WomenHealthRecord",
+      "description": "Owner-only female-gated cycle, ovulation, and pregnancy tracking documents under /users/{uid}/womenHealth/{doc}",
+      "type": "object",
+      "properties": {
+        "docType": {
+          "type": "string",
+          "enum": [
+            "cycle_config",
+            "period_cycle",
+            "daily_log",
+            "ovulation_log",
+            "pregnancy_config",
+            "pregnancy_appointment",
+            "pregnancy_weight",
+            "pregnancy_symptom",
+            "pregnancy_kick_session"
+          ]
+        },
+        "uid": { "type": "string", "maxLength": 128 },
+        "setupCompleted": { "type": "boolean" },
+        "lastPeriodStartDate": { "type": "string" },
+        "averageCycleLength": { "type": "integer", "minimum": 15, "maximum": 60 },
+        "periodLength": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "reminderEnabled": { "type": "boolean" },
+        "fertileReminderEnabled": { "type": "boolean" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "date": { "type": "string" },
+        "symptoms": { "type": "array", "items": { "type": "string" } },
+        "lhResult": { "type": "string", "enum": ["", "negative", "positive"] },
+        "basalTempC": { "type": "number", "minimum": 34.0, "maximum": 42.0 },
+        "cervicalMucusNote": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "entryMode": { "type": "string", "enum": ["lmp", "due_date"] },
+        "lmpDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "time": { "type": "string" },
+        "doctorOrPlace": { "type": "string", "maxLength": 150 },
+        "weightKg": { "type": "number", "minimum": 20.0, "maximum": 300.0 },
+        "startedAtMillis": { "type": "integer", "minimum": 0 },
+        "durationSeconds": { "type": "integer", "minimum": 0, "maximum": 86400 },
+        "kickCount": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "uid", "createdAt", "updatedAt"]
+    },
+    "FavoriteMedicine": {
+      "title": "FavoriteMedicine",
+      "description": "Patient favorite medicine saved for quick reordering under /users/{uid}/favoriteMedicines/{favoriteId}",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "integer", "minimum": 1 },
+        "stableKey": { "type": "string", "maxLength": 200 },
+        "nameAr": { "type": "string", "maxLength": 200 },
+        "nameEn": { "type": "string", "maxLength": 200 },
+        "categoryAr": { "type": "string", "maxLength": 150 },
+        "categoryEn": { "type": "string", "maxLength": 150 },
+        "activeIngredient": { "type": "string", "maxLength": 200 },
+        "dosageForm": { "type": "string", "maxLength": 100 },
+        "strength": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number", "minimum": 0 },
+        "imageUrl": { "type": "string", "maxLength": 2048 },
+        "section": { "type": "string", "maxLength": 40 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "uid", "nameAr", "nameEn", "price", "section", "addedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer pharmacy order with explicit delivery/pickup fulfillment and real-time pharmacist status handling",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "patientId": { "type": "string", "maxLength": 40 },
+        "localOrderId": { "type": "integer", "minimum": 0 },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 300 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "card"] },
+        "fulfillment": { "type": "string", "enum": ["delivery", "pickup"] },
+        "status": { "type": "string", "enum": ["received", "on_the_way", "ready_for_pickup"] },
+        "subtotal": { "type": "number", "minimum": 0 },
+        "deliveryFee": { "type": "number", "minimum": 0 },
+        "totalAmount": { "type": "number", "minimum": 0 },
+        "itemsJson": { "type": "string", "maxLength": 32000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "patientId",
+        "orderNumber",
+        "customerName",
+        "phone",
+        "address",
+        "paymentMethod",
+        "fulfillment",
+        "status",
+        "subtotal",
+        "deliveryFee",
+        "totalAmount",
+        "itemsJson",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WaterTrackerRecord": {
+      "title": "WaterTrackerRecord",
+      "description": "Private owner-only Water Tracker configuration (docId='config', dailyGoalLiters >= 3.0, 3 HH:mm reminderTimes) and daily intake logs (docId='day_YYYY-MM-DD', intakeLiters capped at goalLiters + 2.0, entries stack for undo) under /users/{uid}/waterTracker/{docId}",
+      "type": "object",
+      "properties": {
+        "docType": { "type": "string", "enum": ["water_config", "water_daily_log"] },
+        "uid": { "type": "string", "maxLength": 128 },
+        "dailyGoalLiters": { "type": "number", "minimum": 3.0, "maximum": 10.0 },
+        "remindersEnabled": { "type": "boolean" },
+        "reminderTimes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "date": { "type": "string" },
+        "goalLiters": { "type": "number", "minimum": 3.0, "maximum": 10.0 },
+        "intakeLiters": { "type": "number", "minimum": 0.0, "maximum": 12.0 },
+        "entries": {
+          "type": "array",
+          "items": { "type": "number" }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docType", "uid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/chatSessions/{uid}": {
+      "schema": { "$ref": "#/entities/ChatSession" },
+      "description": "Silent auth session binding anonymous Firebase UID to Dawak account phone and role"
+    },
+    "/chats/{patientId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Single conversation per patient keyed by normalized patient phone"
+    },
+    "/chats/{patientId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages subcollection inside the patient conversation"
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Featured promotions carousel slides managed by the pharmacist and readable by everyone"
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Prescription requests submitted by logged-in patients and reviewed by the pharmacist"
+    },
+    "/prescriptions/{prescriptionId}/chunks/{chunkIndex}": {
+      "schema": { "$ref": "#/entities/PrescriptionChunk" },
+      "description": "Base64 JPEG chunks for the prescription photo"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with delivery or pharmacy pickup fulfillment; owner-only read and pharmacist-only status updates"
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile document storing verified gender"
+    },
+    "/users/{uid}/dailyTracking/{doc}": {
+      "schema": { "$ref": "#/entities/DailyTrackingRecord" },
+      "description": "Private owner-only daily tracking records (no pharmacist or team access)"
+    },
+    "/users/{uid}/womenHealth/{doc}": {
+      "schema": { "$ref": "#/entities/WomenHealthRecord" },
+      "description": "Private owner-only, female-only Women's Health records (cycle, ovulation, pregnancy; no pharmacist or team access)"
+    },
+    "/users/{uid}/waterTracker/{docId}": {
+      "schema": { "$ref": "#/entities/WaterTrackerRecord" },
+      "description": "Private owner-only Water Tracker config (min 3L daily goal, 3 daily reminder times) and daily intake logs (capped at goal + 2L)"
+    },
+    "/users/{uid}/favoriteMedicines/{favoriteId}": {
+      "schema": { "$ref": "#/entities/FavoriteMedicine" },
+      "description": "Private owner-only favorite medicines saved for quick reordering (My Medicines / أدويتي)"
+    },
+    "/users/{uid}/termsAcceptance/{docId}": {
+      "description": "Owner-only Terms & Conditions signature acceptance record storing accepted flag, display date, uid, and timestamp"
+    }
+  }
+}

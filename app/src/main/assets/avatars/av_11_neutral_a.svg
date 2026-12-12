@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip11"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg11" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="56%" stop-color="#0D6E9E"/>
+      <stop offset="100%" stop-color="#072142"/>
+    </radialGradient>
+    <linearGradient id="crest11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFE9FF"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip11)">
+    <rect width="128" height="128" fill="url(#bg11)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Outer Subtle Ring -->
+    <circle cx="64" cy="64" r="44" fill="none" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- Neutral Healthcare User Silhouette + Medical Heart Crest -->
+    <circle cx="64" cy="48" r="16" fill="url(#crest11)"/>
+    <path d="M32,110 C34,86 47,75 64,75 C81,75 94,86 96,110 Z" fill="url(#crest11)"/>
+    <!-- Cyan Care Plus Emblem -->
+    <circle cx="85" cy="86" r="14" fill="#06B6D4" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M85,80 V92 M79,86 H91" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#7DD3FC" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>

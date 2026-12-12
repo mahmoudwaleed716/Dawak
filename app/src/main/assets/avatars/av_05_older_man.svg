@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="61" fill="url(#bgGradOlderMan)" stroke="#7DD3FC" stroke-width="2.5"/>
+  <defs>
+    <radialGradient id="bgGradOlderMan" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="60%" stop-color="#034B75"/>
+      <stop offset="100%" stop-color="#051936"/>
+    </radialGradient>
+  </defs>
+  <path d="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z" fill="#FCE7D4"/>
+  <path d="M46,36 C46,26 54,22 64,22 C74,22 82,26 82,36 Z" fill="#94A3B8"/>
+  <path d="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z" fill="#2FD3C0"/>
+</svg>

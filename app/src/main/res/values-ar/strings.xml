@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">دواك</string>
+    <string name="notification_channel_name">تحديثات صيدلية دواك</string>
+    <string name="notification_channel_desc">تحديثات حالة الطلبات والروشتات وتأكيدات الخدمات الطبية</string>
+    <string name="med_notification_channel_name">تذكير بمواعيد الأدوية</string>
+    <string name="med_notification_channel_desc">تنبيهات مواعيد الجرعات والمتابعة وإعادة تعبئة الأدوية</string>
+    <string name="care_landing_title">العناية</string>
+    <string name="care_landing_subtitle">اختر عالمك والمس الكرة</string>
+    <string name="care_hair_title">العناية بالشعر</string>
+    <string name="care_hair_subtitle">شامبو · زيوت · سيروم</string>
+    <string name="care_skin_title">العناية بالبشرة</string>
+    <string name="care_skin_subtitle">غسول · مرطب · واقي شمس</string>
+    <string name="care_body_title">العناية بالجسم</string>
+    <string name="care_body_subtitle">لوشن · كريمات</string>
+    <string name="care_shop_now">تسوق الآن ‹</string>
+    <string name="care_section_label">قسم العناية</string>
+    <string name="care_short_hair">الشعر</string>
+    <string name="care_short_skin">البشرة</string>
+    <string name="care_short_body">الجسم</string>
+    <string name="care_search_hair_hint">ابحث في منتجات الشعر…</string>
+    <string name="care_search_skin_hint">ابحث في منتجات البشرة…</string>
+    <string name="care_search_body_hint">ابحث في منتجات الجسم…</string>
+</resources>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip04"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg04" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0A274E"/>
+    </radialGradient>
+    <linearGradient id="coat04" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFF4FF"/>
+    </linearGradient>
+    <linearGradient id="skin04" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE5CF"/>
+      <stop offset="100%" stop-color="#F3C49E"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip04)">
+    <rect width="128" height="128" fill="url(#bg04)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Back Wavy Hair -->
+    <path d="M36,52 C34,27 49,19 64,19 C79,19 94,27 92,52 C92,70 89,84 84,92 L44,92 C39,84 36,70 36,52 Z" fill="#13294B"/>
+    <!-- White Coat -->
+    <path d="M22,128 C23,100 38,88 64,88 C90,88 105,100 106,128 Z" fill="url(#coat04)"/>
+    <path d="M51,88 L64,114 L77,88 Z" fill="#14B8A6"/>
+    <!-- Stethoscope -->
+    <path d="M47,89 C44,101 47,114 58,117 C67,119 77,114 81,105 C83,99 81,93 79,89" fill="none" stroke="#1E3A5F" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="57" cy="116" r="5" fill="#E2E8F0" stroke="#2DD4BF" stroke-width="2"/>
+    <!-- Neck & Face -->
+    <rect x="57" y="73" width="14" height="17" rx="6" fill="#EBB48D"/>
+    <rect x="44" y="31" width="40" height="45" rx="20" fill="url(#skin04)"/>
+    <!-- Front Hair Bangs -->
+    <path d="M43,49 C44,32 54,26 64,26 C74,26 84,32 85,49 C78,39 71,36 62,38 C54,40 49,42 43,49 Z" fill="#1B365D"/>
+    <!-- Eyes & Brows -->
+    <path d="M50,49 Q54,46.5 58,49" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M70,49 Q74,46.5 78,49" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="54" cy="54.5" r="2.6" fill="#0F2747"/>
+    <circle cx="74" cy="54.5" r="2.6" fill="#0F2747"/>
+    <circle cx="55" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <circle cx="75" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <ellipse cx="49" cy="60.5" rx="3.8" ry="2" fill="#F4978E" opacity="0.4"/>
+    <ellipse cx="79" cy="60.5" rx="3.8" ry="2" fill="#F4978E" opacity="0.4"/>
+    <path d="M58,64.5 Q64,70 70,64.5" fill="none" stroke="#9A533D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#99F6E4" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>

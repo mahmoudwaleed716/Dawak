@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip06"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg06" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="56%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#08243E"/>
+    </radialGradient>
+    <linearGradient id="scrubs06" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+    <linearGradient id="skin06" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4CD"/>
+      <stop offset="100%" stop-color="#F2BF99"/>
+    </linearGradient>
+    <linearGradient id="cap06" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFF4FF"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip06)">
+    <rect width="128" height="128" fill="url(#bg06)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Back Hair -->
+    <path d="M36,48 C34,68 38,85 46,92 L82,92 C90,85 94,68 92,48 Z" fill="#173053"/>
+    <!-- Scrubs -->
+    <path d="M23,128 C25,99 39,87 64,87 C89,87 103,99 105,128 Z" fill="url(#scrubs06)"/>
+    <path d="M51,88 L64,109 L77,88 L72,87 L64,100 L56,87 Z" fill="#A5F3FC"/>
+    <!-- Neck -->
+    <rect x="57" y="75" width="14" height="14" rx="6" fill="#EBB690"/>
+    <!-- Head -->
+    <rect x="44" y="36" width="40" height="44" rx="20" fill="url(#skin06)"/>
+    <!-- Nurse Cap -->
+    <path d="M46,32 L51,19 C53,16 75,16 77,19 L82,32 Z" fill="url(#cap06)" stroke="#BAE6FD" stroke-width="1.3"/>
+    <path d="M61,23 H67 M64,20 V26" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Front Hair Sweep -->
+    <path d="M43,50 C43,35 53,28 65,28 C77,28 85,36 85,50 C79,40 72,37 64,37 C55,37 49,42 43,50 Z" fill="#1E3A5F"/>
+    <!-- Eyes & Lashes -->
+    <path d="M50,51 Q54,48.5 58,51" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M70,51 Q74,48.5 78,51" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="54" cy="56" r="2.6" fill="#0F2747"/>
+    <circle cx="74" cy="56" r="2.6" fill="#0F2747"/>
+    <circle cx="55" cy="55" r="0.9" fill="#FFFFFF"/>
+    <circle cx="75" cy="55" r="0.9" fill="#FFFFFF"/>
+    <!-- Cheeks & Smile -->
+    <ellipse cx="49" cy="62.5" rx="4" ry="2.2" fill="#F4978E" opacity="0.4"/>
+    <ellipse cx="79" cy="62.5" rx="4" ry="2.2" fill="#F4978E" opacity="0.4"/>
+    <path d="M58,67 Q64,72 70,67" fill="none" stroke="#9A533D" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Heart Stethoscope Badge -->
+    <circle cx="48" cy="108" r="5" fill="#2DD4BF" stroke="#FFFFFF" stroke-width="1.5"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#67E8F9" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>

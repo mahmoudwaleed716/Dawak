@@ -1,0 +1,19 @@
+# Baseline Profile rules for Dawak (cold start, home, catalog, chat, Coil, Firestore, Room)
+HSPLcom/example/DawakApplication;->**(**)**
+HSPLcom/example/MainActivity;->**(**)**
+HSPLcom/example/MainActivityKt;->**(**)**
+HSPLcom/example/ui/PharmacyViewModel;->**(**)**
+HSPLcom/example/ui/perf/DawakPerformanceManager;->**(**)**
+HSPLcom/example/ui/components/DawakSplashScreenKt;->**(**)**
+HSPLcom/example/ui/components/DawakFloatingBottomNavKt;->**(**)**
+HSPLcom/example/ui/components/RoyalBlueGlassKt;->**(**)**
+HSPLcom/example/ui/screens/HomeScreenKt;->**(**)**
+HSPLcom/example/ui/screens/CatalogScreenKt;->**(**)**
+HSPLcom/example/ui/screens/MedicineCenterFocusCarouselKt;->**(**)**
+HSPLcom/example/ui/screens/CareSectionScreenKt;->**(**)**
+HSPLcom/example/data/supabase/SupabaseCatalogRepository;->**(**)**
+HSPLcom/example/data/local/PharmacyDatabase;->**(**)**
+HSPLcoil/ImageLoader;->**(**)**
+HSPLcoil/RealImageLoader;->**(**)**
+HSPLcom/google/firebase/firestore/FirebaseFirestore;->**(**)**
+HSPLcom/google/firebase/auth/FirebaseAuth;->**(**)**

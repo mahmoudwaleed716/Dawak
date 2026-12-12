@@ -1,0 +1,51 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="64"
+                    android:centerY="40"
+                    android:gradientRadius="90"
+                    android:startColor="#0EA5E9"
+                    android:centerColor="#0369A1"
+                    android:endColor="#041E42" />
+            </aapt:attr>
+        </path>
+        <!-- Bearded Man Head & Beard -->
+        <path android:pathData="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="44"
+                    android:startY="28"
+                    android:endX="84"
+                    android:endY="68"
+                    android:startColor="#FCE7D4"
+                    android:endColor="#E2C4AD" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M44,42 C44,26 52,20 64,20 C76,20 84,26 84,42 Z" android:fillColor="#334155" />
+        <path android:pathData="M46,48 C46,68 82,68 82,48 C82,54 74,66 64,66 C54,66 46,54 46,48 Z" android:fillColor="#1E293B" />
+        <!-- Casual Shirt -->
+        <path android:pathData="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="74"
+                    android:endX="100"
+                    android:endY="114"
+                    android:startColor="#5EE6D4"
+                    android:endColor="#0F766E" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" android:strokeColor="#2FD3C0" android:strokeAlpha="0.8" android:strokeWidth="2.5" />
+</vector>

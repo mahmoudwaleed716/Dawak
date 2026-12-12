@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawak - Care category header mockup</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#050E1F;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;display:flex;justify-content:center;padding:24px 12px}
+#root{width:380px;display:flex;flex-direction:column;gap:14px}
+.frame{position:relative;overflow:hidden;background:#0A1A33;border-radius:16px;padding:32px 14px 16px}
+.glow{position:absolute;left:20px;top:10px;width:110px;height:110px;border-radius:50%}
+.hdr{position:relative;z-index:2;height:54px;border-radius:18px 18px 8px 8px;display:flex;align-items:center;padding:0 96px 0 14px}
+.orb{position:absolute;right:12px;top:-22px;width:68px;height:68px}
+.orb .s{position:absolute;inset:0;border-radius:50%;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.orb .ring{position:absolute;left:-10px;top:24px;width:88px;height:20px;border-radius:50%;border:1.5px solid;opacity:.85;transform:rotate(-22deg)}
+.orb .cap{position:absolute;left:-12px;top:30px;width:16px;height:7px;border-radius:4px;transform:rotate(-30deg)}
+.orb .ic{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.txt{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.txt small{font-size:11px}
+.txt b{font-size:17px;font-weight:600;color:#fff}
+.srch{position:relative;z-index:1;margin:-8px 12px 0;padding:16px 10px 10px;border-radius:0 0 18px 18px;background:rgba(17,40,82,.85);border-top:none;display:flex;align-items:center;gap:8px}
+.in{flex:1;height:40px;border-radius:12px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#8FA6CC}
+.fb{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:12px 14px 0;font-size:12px;color:#8FA6CC}
+.sort{color:#BCD7FF;border:1px solid;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:4px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var I={
+scissors:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.6 8.6l10.4 10.4M8.6 15.4l10.4-10.4"/>',
+droplet:'<path d="M7.5 19.4c2.6 2.1 6.4 2.1 9 0 2.6-2.1 3.3-5.7 1.6-8.5l-4.9-7.3c-.4-.6-1.3-.8-1.9-.4-.2.1-.3.2-.4.4l-4.9 7.3c-1.7 2.8-1 6.4 1.5 8.5z"/>',
+user:'<circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>',
+search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',
+adj:'<circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/><path d="M4 6h8M16 6h4M4 12h2M10 12h10M4 18h10M18 18h2"/>',
+arrow:'<path d="M5 12h14M13 18l6-6M13 6l6 6"/>',
+sort:'<path d="M3 9l4-4 4 4M7 5v14M21 15l-4 4-4-4M17 19V5"/>'
+};
+function svg(n,s,c){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" style="color:'+c+'">'+I[n]+'</svg>';}
+var T=[
+{n:'الشعر',ic:'scissors',ph:'ابحث في منتجات الشعر…',rgb:'110,168,255',hex:'#6EA8FF',a:'#CFE2FF',b:'#3E78D6',c:'#12306A',cnt:'2642',full:1},
+{n:'البشرة',ic:'droplet',ph:'ابحث في منتجات البشرة…',rgb:'230,184,92',hex:'#E6B85C',a:'#FFF0C9',b:'#D9A441',c:'#6B4A12',cnt:'4381'},
+{n:'الجسم',ic:'user',ph:'ابحث في منتجات الجسم…',rgb:'60,201,176',hex:'#3CC9B0',a:'#C8F5EC',b:'#22A58E',c:'#0B4A40',cnt:'4084'}
+];
+var h='';
+T.forEach(function(t){var r=t.rgb;
+h+='<div class="frame"><div class="glow" style="background:radial-gradient(circle,rgba('+r+',.2),rgba('+r+',0) 70%)"></div>'
++'<div class="hdr" style="background:linear-gradient(180deg,rgba('+r+',.26),rgba('+r+',.07));border:1px solid rgba('+r+',.45);border-bottom:2px solid '+t.hex+';box-shadow:0 10px 20px -8px rgba('+r+',.65),inset 0 1px 0 rgba(255,255,255,.22)">'
++'<div class="orb"><div class="s" style="background:radial-gradient(circle at 30% 28%,'+t.a+','+t.b+' 55%,'+t.c+')"></div><div class="ring" style="border-color:'+t.a+'"></div><div class="cap" style="background:'+t.a+'"></div><div class="ic">'+svg(t.ic,30,'#fff')+'</div></div>'
++'<div class="txt"><small style="color:'+t.hex+'">قسم العناية</small><b>'+t.n+'</b></div>'+svg('arrow',20,'#fff')+'</div>'
++'<div class="srch" style="border:1px solid rgba('+r+',.3);border-top:none"><div class="in" style="border:1px solid rgba('+r+',.35)">'+svg('search',18,t.hex)+'<span>'+t.ph+'</span></div><div class="fb" style="background:rgba('+r+',.18);border:1px solid rgba('+r+',.4)">'+svg('adj',20,t.hex)+'</div></div>';
+if(t.full)h+='<div class="meta"><span>'+t.cnt+' منتج</span><span class="sort" style="border-color:rgba('+r+',.35)">'+svg('sort',14,'#BCD7FF')+'الترتيب</span></div>';
+h+='</div>';});
+document.getElementById('root').innerHTML=h;
+</script>
+</body>
+</html>

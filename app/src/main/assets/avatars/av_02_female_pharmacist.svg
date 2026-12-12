@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip02"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg02" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0B2E59"/>
+    </radialGradient>
+    <linearGradient id="coat02" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFF4FF"/>
+    </linearGradient>
+    <linearGradient id="hijab02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="skin02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE5CF"/>
+      <stop offset="100%" stop-color="#F3C49E"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip02)">
+    <rect width="128" height="128" fill="url(#bg02)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- White Coat -->
+    <path d="M22,128 C23,99 38,87 64,87 C90,87 105,99 106,128 Z" fill="url(#coat02)"/>
+    <!-- Hijab / Headscarf Outer Silhouette -->
+    <path d="M38,54 C37,29 50,20 64,20 C78,20 91,29 90,54 C90,72 86,88 79,95 C72,102 56,102 49,95 C42,88 38,72 38,54 Z" fill="url(#hijab02)"/>
+    <!-- Coat Lapels & Badge -->
+    <path d="M46,89 L54,89 L64,115 L48,108 Z" fill="#E6F6FF" stroke="#B2DFF5" stroke-width="1.4"/>
+    <path d="M82,89 L74,89 L64,115 L80,108 Z" fill="#E6F6FF" stroke="#B2DFF5" stroke-width="1.4"/>
+    <rect x="75" y="106" width="14" height="9" rx="3" fill="#0284C7"/>
+    <path d="M80,110.5 H84 M82,108.5 V112.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Inner Face -->
+    <rect x="46" y="34" width="36" height="44" rx="18" fill="url(#skin02)"/>
+    <!-- Hijab Soft Drape Trim -->
+    <path d="M46,49 C47,36 55,32 64,32 C73,32 81,36 82,49 C76,40 70,38 64,38 C58,38 52,40 46,49 Z" fill="#0D9488"/>
+    <!-- Eyes & Brows -->
+    <path d="M51,50 Q55,47.5 59,50" fill="none" stroke="#132D4C" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M69,50 Q73,47.5 77,50" fill="none" stroke="#132D4C" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="55" cy="55" r="2.6" fill="#0F2747"/>
+    <circle cx="73" cy="55" r="2.6" fill="#0F2747"/>
+    <circle cx="56" cy="54" r="0.9" fill="#FFFFFF"/>
+    <circle cx="74" cy="54" r="0.9" fill="#FFFFFF"/>
+    <!-- Cheeks & Smile -->
+    <ellipse cx="50" cy="61" rx="3.8" ry="2" fill="#F4978E" opacity="0.42"/>
+    <ellipse cx="78" cy="61" rx="3.8" ry="2" fill="#F4978E" opacity="0.42"/>
+    <path d="M58,65 Q64,70.5 70,65" fill="none" stroke="#9A533D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#A5F3FC" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>

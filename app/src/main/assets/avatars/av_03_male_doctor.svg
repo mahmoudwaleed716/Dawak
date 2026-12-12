@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip03"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg03" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#091D3E"/>
+    </radialGradient>
+    <linearGradient id="coat03" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D8EAFF"/>
+    </linearGradient>
+    <linearGradient id="skin03" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE2CA"/>
+      <stop offset="100%" stop-color="#F0BA92"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip03)">
+    <rect width="128" height="128" fill="url(#bg03)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.15"/>
+    <!-- Coat & Scrubs V-neck -->
+    <path d="M22,128 C23,100 38,88 64,88 C90,88 105,100 106,128 Z" fill="url(#coat03)"/>
+    <path d="M51,88 L64,114 L77,88 Z" fill="#0EA5E9"/>
+    <!-- Stethoscope Tubing & Chestpiece -->
+    <path d="M46,88 C42,101 44,114 54,118 C62,121 72,118 79,112 C84,106 83,96 80,88" fill="none" stroke="#1E3A5F" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="52" cy="116" r="5.5" fill="#E2E8F0" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="80" cy="109" r="3" fill="#2DD4BF"/>
+    <!-- Neck -->
+    <rect x="56" y="73" width="16" height="17" rx="7" fill="#EBB48D"/>
+    <ellipse cx="64" cy="78" rx="9" ry="4.5" fill="#D49870" opacity="0.5"/>
+    <!-- Ears -->
+    <circle cx="42" cy="56" r="5.2" fill="#F0BA92"/>
+    <circle cx="86" cy="56" r="5.2" fill="#F0BA92"/>
+    <!-- Head -->
+    <rect x="43" y="30" width="42" height="46" rx="21" fill="url(#skin03)"/>
+    <!-- Hair -->
+    <path d="M42,49 C41,28 53,20 65,20 C79,20 87,30 86,49 C83,39 76,34 65,34 C54,34 47,39 42,49 Z" fill="#13294B"/>
+    <!-- Eyes & Friendly Glasses -->
+    <circle cx="54" cy="54" r="2.6" fill="#0F2747"/>
+    <circle cx="74" cy="54" r="2.6" fill="#0F2747"/>
+    <rect x="46" y="48.5" width="15" height="11" rx="4.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+    <rect x="67" y="48.5" width="15" height="11" rx="4.5" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+    <path d="M61,53.5 H67" stroke="#1D4ED8" stroke-width="2"/>
+    <!-- Smile -->
+    <path d="M57,65 Q64,71 71,65" fill="none" stroke="#9A533D" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#93C5FD" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>

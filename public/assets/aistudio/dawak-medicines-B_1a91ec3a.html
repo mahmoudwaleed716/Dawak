@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>دواك — شكل عرض الأدوية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061B35;--card:rgba(20,70,130,.38);--bd:rgba(120,190,255,.28);--tx:#EAF4FF;--mut:#8FB4DA;--ac:#258BE8;--ac2:#38D5F5;--ok:#20C9B0;--glow:rgba(56,213,245,.3);--art:rgba(5,25,55,.6);--pr:#38D5F5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#E7F6FF;--card:rgba(255,255,255,.75);--bd:rgba(18,100,163,.22);--tx:#082B50;--mut:#4F7699;--art:rgba(220,238,255,.95);--glow:rgba(37,139,232,.22);--pr:#1264A3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,sans-serif;min-height:100vh;transition:background .4s}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:14px 0 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+h1{margin:0;font-size:22px;font-weight:800}
+h1 small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.ctl{display:flex;gap:8px}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 12px;font:700 12px Tajawal,Tahoma,sans-serif;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs{display:flex;gap:6px;padding:14px 16px 6px;overflow-x:auto;scrollbar-width:none}
+.tabs .pill{white-space:nowrap}
+.tabs .pill.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:#04213f;border-color:transparent}
+#desc{margin:4px 16px 8px;font-size:12.5px;color:var(--mut);line-height:1.6;min-height:40px}
+.tabs,#desc{display:none}
+.rw{margin:10px 0 6px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px}
+.rh h2{margin:0;font-size:17px;font-weight:800}
+.rh a{font-size:12px;color:var(--pr);text-decoration:none;font-weight:700}
+.rail{position:relative;direction:ltr;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 150px;scroll-snap-align:start;direction:rtl;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px -12px var(--glow);display:flex;flex-direction:column;gap:6px}
+.art{height:92px;border-radius:14px;background:var(--art);display:grid;place-items:center;animation:fl 4s ease-in-out infinite}
+.art svg{width:68px;height:68px}
+@keyframes fl{50%{transform:translateY(-3px)}}
+.ok{position:absolute;top:15px;left:15px;z-index:2;font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(32,201,176,.18);color:var(--ok);border:1px solid rgba(32,201,176,.45);font-weight:700}
+.hrt{position:absolute;top:14px;right:14px;z-index:2;width:26px;height:26px;border-radius:50%;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:14px;line-height:1;padding:0}
+.hrt.on{color:#ff5d8f}
+.nm{font-size:12.5px;font-weight:700;line-height:1.35;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ct{font-size:11px;color:var(--mut)}
+.ft{display:flex;justify-content:space-between;align-items:center}
+.ft b{font-size:14px;color:var(--pr)}
+.add{width:34px;height:34px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--ac2),var(--ac));color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 0 14px var(--glow)}
+.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.dots{display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:9px;background:var(--bd);transition:.3s}
+.dots i.on{width:18px;background:var(--pr)}
+.B .card{flex-basis:170px;scroll-snap-align:center;transition:box-shadow .3s}
+.B .art{height:110px}
+.mq{padding-inline:0;gap:0;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq .card{margin-right:12px}
+.wide{flex:0 0 250px;display:grid;grid-template-columns:78px 1fr;grid-template-areas:"a n" "a c" "a f";column-gap:10px;row-gap:2px;align-items:center}
+.wide .art{grid-area:a;height:78px}
+.wide .art svg{width:54px;height:54px}
+.wide .nm{grid-area:n;margin-top:18px}
+.wide .ct{grid-area:c}
+.wide .ft{grid-area:f}
+.wide .ok{top:8px}
+.wide .hrt{top:8px;right:8px}
+@media (prefers-reduced-motion:reduce){.art{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<header>
+<h1>الأدوية<small>تصميم التركيز المركزي</small></h1>
+<div class="ctl"><button class="pill" id="cart">السلة 0</button><button class="pill" id="th" aria-label="تبديل الوضع">◐</button></div>
+</header>
+<div class="tabs" id="tabs">
+<button class="pill on">أ · سكة كلاسيك</button>
+<button class="pill">ب · تركيز مركزي</button>
+<button class="pill">ج · شريط متحرك</button>
+</div>
+<p id="desc"></p>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const M1=[["ادول 500ملغ 24قرص ازرق", "أقراص وكبسولات", 32.0, 0], ["بروفين 200مجم 30قرص", "أقراص وكبسولات", 48.0, 0], ["كتافلام 50 مجم 10 اقراص", "أقراص وكبسولات", 11.0, 0], ["سيتال 500مجم 20قرص", "أقراص وكبسولات", 24.0, 0], ["فلدين 20 مجم10 كبسول", "أقراص وكبسولات", 41.5, 0], ["موبيك 7.5 مجم 10 قرص", "أقراص وكبسولات", 29.0, 0], ["سليبركس 200 مجم 10 كبسول", "أقراص وكبسولات", 75.67, 0], ["ادفيل ابيبروفين 10 قرص", "أقراص وكبسولات", 38.0, 0], ["اسبرين 81 30 قرص", "أقراص وكبسولات", 14.75, 0], ["نوفالجين 10 اقراص", "أقراص وكبسولات", 20.0, 0]],M2=[["اماريل 2 مجم 10اقراص", "أقراص وكبسولات", 14.4, 0], ["اماريل 4 مجم30 قرص", "أقراص وكبسولات", 108.0, 0], ["جلوكوفاج 1000مجم 30قرص", "أقراص وكبسولات", 54.0, 0], ["دياميكرون ام ار 30 مجم 30قرص", "أقراص وكبسولات", 80.0, 0], ["هيمولين ان 100 وحدة", "حقن وأمبولات", 17.4, 2], ["انسولين نوفو رابيد قلم", "حقن وأمبولات", 210.0, 2], ["لانتوس سولو ستار قلم 100وحدة 3مل 5قلم", "حقن وأمبولات", 292.2, 2], ["اماريل ام 10قرص 2مجم/500مجم", "أقراص وكبسولات", 15.6, 0], ["جلوكوفاج 1000مجم 10قرص", "أقراص وكبسولات", 6.5, 0], ["اماريل 1 مجم 10اقراص", "أقراص وكبسولات", 7.5, 0]];
+const T=["مسكنات وخافضات حرارة","أدوية السكر والأنسولين"];
+const D=["سكة أفقية بكروت واضحة: بتتحرك لوحدها كارت كارت، وتقدر تسحبها بإيدك، وبتقف لما تلمسها. كل صف 10 أدوية.","الكارت اللي في النص بيكبر والباقي بيميل بزاوية 3D. بتلف لوحدها وبالسحب.","شريط مستمر بيمشي ببطء، كل صف عكس اللي قبله، بكروت عريضة. امسك واسحب في أي وقت.",];
+const rot=(a,n)=>a.map((_,i)=>a[(i+n)%a.length]);
+function art(t,h){const c=`hsl(${h} 90% 70%)`,d=`hsl(${h} 80% 42%)`;
+if(t==1)return `<svg viewBox="0 0 80 80"><rect x="28" y="8" width="24" height="12" rx="3" fill="${d}"/><rect x="20" y="18" width="40" height="56" rx="10" fill="${c}"/><rect x="24" y="36" width="32" height="22" rx="4" fill="#fff" opacity=".88"/><path d="M32 47h16M40 41v12" stroke="${d}" stroke-width="3" stroke-linecap="round"/></svg>`;
+if(t==2)return `<svg viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="42" rx="6" fill="${c}"/><rect x="10" y="20" width="22" height="42" rx="6" fill="${d}"/><circle cx="52" cy="41" r="9" fill="#fff" opacity=".88"/><path d="M47 41h10M52 36v10" stroke="${d}" stroke-width="3" stroke-linecap="round"/></svg>`;
+let s='';for(let i=0;i<6;i++)s+=`<circle cx="${22+(i%3)*18}" cy="${30+Math.floor(i/3)*22}" r="7" fill="#fff"/>`;
+return `<svg viewBox="0 0 80 80"><rect x="8" y="12" width="64" height="56" rx="10" fill="${c}"/>${s}</svg>`}
+function card(m,i,w){return `<article class="card${w?' wide':''}"><span class="ok">متوفر</span><button class="hrt" aria-label="مفضلة">♡</button><div class="art">${art(m[3],195+(i*23)%60)}</div><div class="nm">${m[0]}</div><div class="ct">${m[1]}</div><div class="ft"><b>${m[2]} ج.م</b><button class="add" aria-label="أضف للسلة">+</button></div></article>`}
+function row(t,items,cls,w){return `<section class="rw"><div class="rh"><h2>${t}</h2><a href="#" onclick="return false">عرض المزيد ‹</a></div><div class="rail ${cls}">${items.map((m,i)=>card(m,i,w)).join('')}</div>${cls=='A'?'<div class="dots">'+'<i></i>'.repeat(10)+'</div>':''}</section>`}
+let tm=[],raf=0,cart=0;
+const hold=r=>{r._h=0;['pointerdown','wheel','touchstart'].forEach(e=>r.addEventListener(e,()=>r._h=Date.now()+5000,{passive:true}))};
+function show(v){tm.forEach(clearInterval);tm=[];cancelAnimationFrame(raf);
+document.querySelectorAll('#tabs .pill').forEach((b,i)=>b.classList.toggle('on',i==v));$('#desc').textContent=D[v];
+const n=v==1?2:3;let h='';
+for(let i=0;i<n;i++){const it=i?M2:M1;h+=row(T[i],v==2?it.concat(it):it,['A','B','mq'][v],v==2)}
+$('#app').innerHTML=h;const rails=[...document.querySelectorAll('.rail')];
+rails.forEach((r,ri)=>{hold(r);
+if(v==0){const st=()=>r.firstElementChild.offsetWidth+12,dots=r.nextElementSibling.children;
+const up=()=>{const k=Math.min(9,Math.round(r.scrollLeft/st()));[...dots].forEach((d,i)=>d.classList.toggle('on',i==k))};
+r.addEventListener('scroll',up,{passive:true});up();
+if(!RM)tm.push(setInterval(()=>{if(Date.now()<r._h)return;let k=Math.round(r.scrollLeft/st())+1;if(k>9||r.scrollLeft+r.clientWidth>=r.scrollWidth-4)k=0;r.scrollTo({left:k*st(),behavior:'smooth'})},2600+ri*500))}
+if(v==1){r.style.paddingInline='calc(50% - 85px)';const S=182;
+const fx=()=>{const mid=r.clientWidth/2;[...r.children].forEach(c=>{const d=(c.offsetLeft+c.offsetWidth/2-r.scrollLeft-mid)/S,a=Math.min(Math.abs(d),2);c.style.transform=`perspective(600px) rotateY(${-d*26}deg) scale(${1-a*.1})`;c.style.opacity=1-a*.28})};
+r.addEventListener('scroll',fx,{passive:true});fx();
+if(!RM)tm.push(setInterval(()=>{if(Date.now()<r._h)return;let k=Math.round(r.scrollLeft/S)+1;if(k>9)k=0;r.scrollTo({left:k*S,behavior:'smooth'})},2400+ri*600))}});
+if(v==2)marq(rails)}
+function marq(rails){const S=rails.map((r,i)=>({r,a:i%2?r.scrollWidth/2:2,d:i%2?-1:1,h:0}));
+S.forEach(s=>{s.r.scrollLeft=s.a;let t;const hl=()=>{clearTimeout(t);s.h=1},rl=(ms)=>{clearTimeout(t);t=setTimeout(()=>{s.h=0;s.a=s.r.scrollLeft},ms)};
+s.r.addEventListener('touchstart',hl,{passive:true});s.r.addEventListener('touchend',()=>rl(1800));s.r.addEventListener('mouseenter',hl);s.r.addEventListener('mouseleave',()=>rl(300));s.r.addEventListener('wheel',()=>{hl();rl(2000)},{passive:true})});
+(function f(){S.forEach(s=>{const half=s.r.scrollWidth/2;if(!s.h&&!RM){s.a+=s.d*.7;s.r.scrollLeft=s.a}
+let x=s.r.scrollLeft;if(x>=half){s.r.scrollLeft=s.a=x-half}else if(x<1&&(s.h||s.d<0)){s.r.scrollLeft=s.a=x+half}});raf=requestAnimationFrame(f)})()}
+document.addEventListener('click',e=>{const h=e.target.closest('.hrt');if(h){h.classList.toggle('on');h.textContent=h.classList.contains('on')?'♥':'♡'}
+const a=e.target.closest('.add');if(a){cart++;$('#cart').textContent='السلة '+cart;[a,$('#cart')].forEach(x=>{x.classList.add('pop');setTimeout(()=>x.classList.remove('pop'),400)})}});
+document.querySelectorAll('#tabs .pill').forEach((b,i)=>b.onclick=()=>show(i));
+$('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=='dark'?'light':'dark'};
+/* flying pills background */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,mx=-999,my=-999;const P=[];
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};addEventListener('resize',rs);rs();
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+for(let i=0;i<28;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:-.25-Math.random()*.5,r:Math.random()*6.28,vr:(Math.random()-.5)*.02,s:9+Math.random()*16,t:i%3,h:185+Math.random()*55});
+function dr(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=.32;const s=p.s;
+if(p.t==0){cx.fillStyle=`hsl(${p.h} 90% 65%)`;cx.beginPath();cx.roundRect(-s,-s/2,s*2,s,s/2);cx.fill();cx.save();cx.clip();cx.fillStyle='#fff';cx.fillRect(0,-s,s,s*2);cx.restore()}
+else if(p.t==1){cx.fillStyle=`hsl(${p.h} 85% 75%)`;cx.beginPath();cx.arc(0,0,s*.6,0,6.28);cx.fill();cx.strokeStyle='rgba(6,27,53,.5)';cx.lineWidth=2;cx.beginPath();cx.moveTo(-s*.6,0);cx.lineTo(s*.6,0);cx.stroke()}
+else{cx.strokeStyle=`hsl(${p.h} 90% 70%)`;cx.lineWidth=s*.28;cx.lineCap='round';cx.beginPath();cx.moveTo(-s*.6,0);cx.lineTo(s*.6,0);cx.moveTo(0,-s*.6);cx.lineTo(0,s*.6);cx.stroke()}
+cx.restore()}
+(function loop(){cx.clearRect(0,0,W,H);P.forEach(p=>{if(!RM){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130){p.x+=dx/d*2.2;p.y+=dy/d*2.2}p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<-40){p.y=H+40;p.x=Math.random()*W}if(p.x<-40)p.x=W+40;if(p.x>W+40)p.x=-40}dr(p)});requestAnimationFrame(loop)})();
+show(1);
+</script>
+</body>
+</html>

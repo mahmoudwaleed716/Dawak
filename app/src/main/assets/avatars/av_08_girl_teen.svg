@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <circle cx="64" cy="64" r="61" fill="url(#bgGradGirlTeen)" stroke="#7DD3FC" stroke-width="2.5"/>
+  <defs>
+    <radialGradient id="bgGradGirlTeen" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2FD3C0"/>
+      <stop offset="60%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#051936"/>
+    </radialGradient>
+  </defs>
+  <path d="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z" fill="#FFD1B3"/>
+  <path d="M42,32 C42,22 52,18 64,18 C76,18 86,22 86,32 C86,64 80,72 80,72 C80,72 88,40 76,30 C64,20 52,20 40,30 Z" fill="#1E293B"/>
+  <path d="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z" fill="#38BDF8"/>
+</svg>

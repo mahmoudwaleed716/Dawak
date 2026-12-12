@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="64"
+                    android:centerY="40"
+                    android:gradientRadius="90"
+                    android:startColor="#38BDF8"
+                    android:centerColor="#0284C7"
+                    android:endColor="#0A1D37" />
+            </aapt:attr>
+        </path>
+        <!-- Young Woman Head & Hair -->
+        <path android:pathData="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="44"
+                    android:startY="28"
+                    android:endX="84"
+                    android:endY="68"
+                    android:startColor="#FFD1B3"
+                    android:endColor="#E8BEA5" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M38,50 C36,26 50,20 64,20 C78,20 92,26 90,50 C90,70 82,75 82,75 C82,75 94,40 82,32 C70,24 58,24 46,32 C34,40 38,50 38,50 Z" android:fillColor="#7C2D12" />
+        <!-- Casual Top -->
+        <path android:pathData="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="74"
+                    android:endX="100"
+                    android:endY="114"
+                    android:startColor="#2FD3C0"
+                    android:endColor="#0D9488" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" android:strokeColor="#7DD3FC" android:strokeAlpha="0.8" android:strokeWidth="2.5" />
+</vector>

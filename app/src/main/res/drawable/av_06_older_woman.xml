@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="64"
+                    android:centerY="40"
+                    android:gradientRadius="90"
+                    android:startColor="#0D9488"
+                    android:centerColor="#0F766E"
+                    android:endColor="#041E42" />
+            </aapt:attr>
+        </path>
+        <!-- Older Woman Head & Scarf/Hair -->
+        <path android:pathData="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z" android:fillColor="#FCE7D4" />
+        <path android:pathData="M38,30 C38,22 90,22 90,30 C90,60 82,70 82,70 C82,70 90,40 78,32 C66,24 62,24 50,32 C38,40 38,70 38,70 Z" android:fillColor="#38BDF8" />
+        <!-- Casual Top -->
+        <path android:pathData="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="74"
+                    android:endX="100"
+                    android:endY="114"
+                    android:startColor="#5EE6D4"
+                    android:endColor="#0284C7" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" android:strokeColor="#2FD3C0" android:strokeAlpha="0.8" android:strokeWidth="2.5" />
+</vector>

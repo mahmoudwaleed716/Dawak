@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWAK | Health bottom bar - Female (rose glow, 6 tabs)</title>
+<style>
+:root{--bg:#06142b;--glass:rgba(18,44,90,.55);--line:rgba(140,185,255,.18);--txt:#eaf2ff;--mut:#8aa3c9;--acc:#ff6b8b;--acct:#ffe3ea;--accbg1:rgba(255,107,139,.38);--accbg2:rgba(224,64,95,.14)}
+*{box-sizing:border-box;margin:0}
+body{background:#030b18;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;color:var(--txt)}
+.phone{width:390px;height:780px;border-radius:44px;border:8px solid #141c2b;background:radial-gradient(120% 70% at 50% 0%,#0f2d5c 0%,var(--bg) 60%);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:46px 20px 14px}
+.top .ic{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ff6b8b,#e0405f);display:grid;place-items:center}
+.top h1{font-size:19px;font-weight:600;flex:1}
+.body{flex:1;padding:6px 18px;display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);background:var(--glass);border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px}
+.card b{display:block;font-size:15px;margin-bottom:3px}
+.card small{font-size:11.5px;color:var(--mut)}
+.chip{width:46px;height:46px;border-radius:14px;flex:none}
+.row{display:flex;gap:12px}.row .card{flex:1}
+.note{border:1px solid var(--line);background:rgba(18,44,90,.35);border-radius:16px;padding:12px 14px;font-size:11.5px;color:var(--mut);line-height:1.7}
+.bar{margin:0 12px 16px;padding:6px;border-radius:26px;border:1px solid rgba(255,140,170,.25);background:linear-gradient(180deg,rgba(40,20,60,.8),rgba(12,32,68,.85));backdrop-filter:blur(14px);display:flex;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(255,107,139,.12)}
+.t{background:transparent;border:0;flex:1;min-width:0;height:58px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-family:inherit;font-size:11px;position:relative;cursor:pointer;transition:background .25s,color .25s}
+.t svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s,filter .25s}
+.t.on{background:linear-gradient(180deg,var(--accbg1),var(--accbg2));color:var(--acct);font-weight:600}
+.t.on svg{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 0 6px #ff6b8b)}
+.t.on::after{content:"";position:absolute;top:0;left:26%;right:26%;height:2.5px;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.t:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.t,.t svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.7-8 11-8 11z"/></svg></div><h1>صحتي</h1></div>
+  <div class="body"><div class="card"><div class="chip" style="background:#6a5cf0"></div><div><b>صحة المرأة</b><small>متابعة خاصة بك وحدك بأعلى درجات الخصوصية</small></div></div><div class="row"><div class="card"><div class="chip" style="background:#e0527a"></div><div><b>الدورة الشهرية</b><small>ابدئي الإعداد</small></div></div><div class="card"><div class="chip" style="background:#8b5cf0"></div><div><b>التبويض</b><small>ابدئي الإعداد</small></div></div></div><div class="card" style="height:104px"><div class="chip" style="background:#4a74e8"></div><div><b>الحمل</b><small>ابدئي المتابعة</small></div></div><div class="note">التوقعات تقديرية وتختلف من سيدة لأخرى، ولا تغني عن استشارة الطبيبة.</div></div>
+  <nav class="bar" id="bar" aria-label="أقسام صحتي"></nav>
+</div>
+<script>
+const all=[["المرأة","M19.5 12.572l-7.5 7.428l-7.5-7.428a5 5 0 1 1 7.5-6.566a5 5 0 1 1 7.5 6.572"],["ملفي","M11.46 20.846a12 12 0 0 1-7.96-14.846a12 12 0 0 0 8.5-3a12 12 0 0 0 8.5 3a12 12 0 0 1-.09 7.06M15 19l2 2l4-4"],["متابعتي","M4 19h16M4 15l4-6l4 2l4-5l4 4"],["التعبئة","M4 6h16M4 12h16M4 18h10"],["أدويتي","M4.5 12.5l8-8a4.94 4.94 0 0 1 7 7l-8 8a4.94 4.94 0 0 1-7-7M8.5 8.5l7 7"],["الماء","M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602-2.105 3.262-5.708 1.566-8.546l-4.89-7.26c-.42-.625-1.287-.803-1.936-.397a1.376 1.376 0 0 0-.41.397l-4.893 7.26c-1.695 2.838-1.035 6.441 1.567 8.546z"]];
+const tabs=all.slice(0);const bar=document.getElementById('bar');
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.className='t'+(i===0?' on':'');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+t[1]+'"/></svg><span>'+t[0]+'</span>';b.onclick=()=>{bar.querySelectorAll('.t').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(navigator.vibrate)navigator.vibrate(10)};bar.appendChild(b)});
+</script>
+</body>
+</html>

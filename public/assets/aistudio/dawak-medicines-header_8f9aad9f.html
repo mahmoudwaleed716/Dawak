@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dawak - Medicines header</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap">
+<style>
+body{margin:0;font-family:Cairo,system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes sw{0%{transform:translateX(160%) skewX(-20deg)}100%{transform:translateX(-160%) skewX(-20deg)}}
+@keyframes rise{0%{transform:translateY(30px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-38px) scale(1);opacity:0}}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes orb{to{transform:rotate(360deg)}}
+.dt{position:absolute;bottom:34px;border-radius:50%;background:#bfe3ff;box-shadow:0 0 8px #81cefb;opacity:0;animation:rise 1.8s ease-out infinite}
+@media(prefers-reduced-motion:reduce){.an,.dt{animation:none!important}}
+
+html,body{height:100%;background:#02060f}body{display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="app" style="position:relative;width:390px;height:560px;overflow:hidden;background:radial-gradient(110% 70% at 50% 0%,#0d4a86 0%,#08305d 45%,#03183c 100%);color:#fff;display:flex;flex-direction:column">
+<div style="height:30px;flex:none;background:linear-gradient(180deg,rgba(13,74,134,.9),rgba(13,74,134,0))"></div>
+<div style="display:flex;align-items:center;gap:12px;padding:0 16px 14px">
+<button aria-label="القائمة" style="width:44px;height:44px;border-radius:14px;border:1px solid rgba(150,195,255,.3);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div style="flex:1;font-size:20px;font-weight:800;text-align:center">Dawak</div>
+<button aria-label="السلة" style="width:44px;height:44px;border-radius:14px;border:1px solid rgba(150,195,255,.3);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><path d="M9 20h.01M17 20h.01"/></svg></button>
+</div>
+<div style="padding:6px 18px 0;perspective:800px">
+<div class="an" style="animation:flt 4s ease-in-out infinite">
+<div style="position:relative;height:84px;transform-style:preserve-3d;transform:var(--capT);transition:transform .12s ease-out">
+<div style="position:absolute;left:50%;top:50%;width:46px;height:70px;margin:-35px 0 0 -23px;border-radius:24px;background:radial-gradient(circle,#dff3ff 0%,#5aa8ff 45%,transparent 72%);opacity:var(--coreO);transform:scale(var(--coreS));transition:all var(--dur) ease-out;filter:blur(1px)"></div>
+<span class="dt" style="left:46%;width:6px;height:6px;animation-delay:0s;display:var(--dots)"></span><span class="dt" style="left:52%;width:9px;height:9px;animation-delay:.5s;display:var(--dots)"></span><span class="dt" style="left:49%;width:5px;height:5px;animation-delay:1s;display:var(--dots)"></span><span class="dt" style="left:55%;width:7px;height:7px;animation-delay:1.4s;display:var(--dots)"></span>
+<div style="position:absolute;inset:0;display:flex;gap:0;transform-style:preserve-3d">
+<button onclick="toggle()" aria-label="بحث" style="flex:1;border:1.5px solid #81cefb;position:relative;overflow:hidden;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(170deg,rgba(48,121,243,.5),rgba(8,48,93,.35));backdrop-filter:blur(6px);border-radius:var(--rR);box-shadow:inset 0 0 18px rgba(129,206,251,.5),0 0 22px rgba(48,121,243,.8);transform:var(--rT);transition:all var(--dur) cubic-bezier(.2,.8,.2,1)"><span style="position:absolute;top:7px;left:16px;right:16px;height:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0))"></span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>بحث</button>
+<button onclick="toggle()" aria-label="فلتر" style="flex:1;border:1.5px solid #fff;position:relative;overflow:hidden;color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(170deg,rgba(255,255,255,.3),rgba(220,233,255,.1));backdrop-filter:blur(6px);border-radius:var(--lR);box-shadow:inset 0 0 18px rgba(255,255,255,.35),0 0 22px rgba(255,255,255,.45);transform:var(--lT);transition:all var(--dur) cubic-bezier(.2,.8,.2,1)"><span style="position:absolute;top:7px;left:16px;right:16px;height:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))"></span><span class="an" style="position:absolute;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:sw 4s linear infinite"></span>فلتر<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>
+</div>
+</div>
+</div>
+</div>
+<div style="padding:20px 18px 0;perspective:800px">
+<div style="transform-style:preserve-3d;transform:var(--cardT);transition:transform .12s ease-out;border-radius:26px;border:1px solid rgba(129,206,251,.55);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:0 18px 40px rgba(0,10,40,.5),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden">
+<div style="padding:18px 16px 16px;display:flex;align-items:center;gap:14px;transform-style:preserve-3d">
+<div style="position:relative;width:60px;height:60px;flex:none;transform:translateZ(36px)"><div class="an" style="position:absolute;inset:0;border-radius:50%;border:2px solid transparent;background:conic-gradient(from 0deg,#b07cff,#4aa3ff,#7fe0ff,#b07cff) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orb 6s linear infinite"></div><div style="position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2b5fb8,#0c2459);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9fe0ff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 14.2l4.8-4.4"/></svg></div></div>
+<div style="flex:1;min-width:0;transform:translateZ(18px)"><div style="font-size:30px;font-weight:800;line-height:1.2">الأدوية</div></div>
+<div style="border:1px solid rgba(150,195,255,.5);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;color:#cfe6ff;white-space:nowrap;transform:translateZ(24px)">19408 منتج</div>
+</div>
+<button onclick="toggle()" style="width:100%;min-height:52px;border:0;border-top:1px solid rgba(150,195,255,.28);background:linear-gradient(180deg,rgba(74,163,255,.18),rgba(74,163,255,.06));color:#dcecff;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px">
+<span style="position:relative;width:38px;height:20px;display:flex;gap:var(--miniGap);transition:gap var(--dur)"><span class="an" style="position:absolute;inset:-4px;border-radius:14px;border:2px solid #81cefb;animation:ring 1.8s ease-out infinite"></span><span style="flex:1;border-radius:0 10px 10px 0;background:linear-gradient(180deg,#6bb8ff,#1f5ed0)"></span><span style="flex:1;border-radius:10px 0 0 10px;background:linear-gradient(180deg,#fff,#b9d0f5)"></span></span>
+<span id="hint">اضغط على الكبسولة لفتحها</span></button>
+</div>
+</div>
+</div>
+
+<script>
+const app=document.getElementById('app'),hint=document.getElementById('hint');let open=false;
+function set(o){const r=o.rx||0,y=o.ry||0,op=open;const v={capT:`rotateX(${r}deg) rotateY(${y}deg)`,cardT:`rotateX(${r*.5}deg) rotateY(${y*.5}deg)`,dur:op?'180ms':'140ms',miniGap:op?'6px':'0px',rR:op?'42px':'0 42px 42px 0',lR:op?'42px':'42px 0 0 42px',rT:op?'translateX(18px) rotateZ(-9deg)':'none',lT:op?'translateX(-18px) rotateZ(9deg)':'none',coreO:op?1:0,coreS:op?1:.3,dots:op?'block':'none'};for(const k in v)app.style.setProperty('--'+k,v[k]);hint.textContent=op?'اضغط مرة تانية لإغلاق الكبسولة':'اضغط على الكبسولة لفتحها'}
+function toggle(){open=!open;set({})}
+app.addEventListener('pointermove',e=>{const b=app.getBoundingClientRect();set({rx:-((e.clientY-b.top)/b.height-.5)*12,ry:((e.clientX-b.left)/b.width-.5)*16})});
+app.addEventListener('pointerleave',()=>set({}));set({});
+</script>
+</body>
+</html>

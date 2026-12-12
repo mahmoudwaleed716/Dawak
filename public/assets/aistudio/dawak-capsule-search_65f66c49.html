@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دواك | كبسولة البحث</title>
+<style>
+:root{--b:#2f8cff;--c:#4fd1ff;--v:#9b7bff;--m:#ff6bd6;--ink:#e6f1ff;--mute:#8fb0da}
+html{color-scheme:dark}
+body{margin:0;background:#030b18;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;display:flex;justify-content:center;padding:16px}
+.phone{width:min(360px,100%);background:#061a33;border:1px solid #1b4f93;border-radius:26px;padding:14px;position:relative;overflow:hidden;background-image:radial-gradient(circle at 80% 0,#0e3a78 0,transparent 55%),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 4px)}
+.holo{position:relative;border-radius:18px;background:#081f40cc;padding:14px;isolation:isolate;margin-bottom:10px;overflow:hidden}
+.holo::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(115deg,var(--b),var(--c),var(--v),var(--m),var(--c),var(--b));background-size:300% 100%;animation:sh 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:-1}
+@keyframes sh{to{background-position:-300% 0}}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.cap{font-size:11px;color:var(--c)}.ttl{font-size:21px;font-weight:600;margin:2px 0}
+.cnt{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;background:#12396b;border:1px solid var(--b)}
+.ring{width:58px;height:58px;border-radius:50%;position:relative;flex:none;background:conic-gradient(from 0deg,var(--b),var(--c),var(--v),var(--m),var(--b));animation:sp 8s linear infinite;box-shadow:0 0 18px #2f8cff88}
+.ring::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#081f40}
+.pill{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;animation:sp 8s linear infinite reverse}
+.pill i{display:block;width:30px;height:13px;border-radius:99px;background:linear-gradient(90deg,var(--c) 50%,#fff 50%);transform:rotate(-35deg);box-shadow:0 0 10px var(--c)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sb{flex:1;height:44px;border-radius:999px;background:#07192f;border:1.5px solid #2f8cff66;display:flex;align-items:center;gap:8px;padding:0 14px;position:relative;overflow:hidden;transition:.25s}
+.sb:focus-within{border-color:var(--c);box-shadow:0 0 0 3px #4fd1ff22,0 0 22px #4fd1ff55}
+.sb input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:13px}
+.beam{position:absolute;top:0;bottom:0;width:46px;left:-50px;background:linear-gradient(90deg,transparent,#4fd1ff55,transparent);animation:bm 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes bm{to{left:110%}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:12px;padding:6px 12px;border-radius:999px;background:#0a2447;border:1px solid #1f5fae;color:#a9c8ee;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--b);border-color:var(--c);color:#fff;box-shadow:0 0 14px #2f8cff88}
+.cards{display:flex;gap:8px;margin-top:4px}
+.card{flex:1;border-radius:16px;background:#0a2447;border:1px solid #1f5fae;padding:8px;transition:transform .15s;position:relative;overflow:hidden;--mx:50%;--my:50%}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),#ffffff30,transparent 55%);pointer-events:none}
+.card .im{height:56px;border-radius:11px;background:#0f3a70;display:flex;align-items:center;justify-content:center}
+.card .im i{display:block;width:34px;height:15px;border-radius:99px;background:linear-gradient(90deg,var(--b) 50%,#5be3c0 50%);transform:rotate(-30deg);box-shadow:0 0 12px #4fd1ff88}
+.card b{display:block;font-size:11px;margin:6px 0 2px;direction:ltr;text-align:left}.card s{text-decoration:none;font-size:11px;color:var(--c)}
+.cx{position:relative;height:98px;margin:6px 0 2px;cursor:pointer;display:flex;justify-content:center;align-items:center;animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.cx .h{position:relative;width:50%;height:78px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;overflow:hidden;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.cx .l{border-radius:0 999px 999px 0;background:linear-gradient(160deg,#78dcff,#2f8cff 55%,#1a4fb0);color:#fff;box-shadow:inset 0 -12px 20px #0a2a6a99,0 0 28px #2f8cff99}
+.cx .r{border-radius:999px 0 0 999px;background:linear-gradient(160deg,#fff,#d9e8ff 60%,#9fbfe8);color:#0a2447;box-shadow:inset 0 -12px 20px #5f86b855,0 0 28px #ffffff55}
+.cx .h::after{content:"";position:absolute;top:9px;left:16px;right:16px;height:22px;border-radius:99px;background:linear-gradient(#ffffff80,#ffffff00)}
+.cx.open{animation:none}.cx.open .l{transform:translateX(12px) rotate(5deg) scale(.8)}.cx.open .r{transform:translateX(-12px) rotate(-5deg) scale(.8)}
+.cr{position:absolute;width:24px;height:24px;border-radius:50%;background:#4fd1ff;box-shadow:0 0 34px 14px #4fd1ff99;opacity:0;transform:scale(0);transition:.5s .15s}
+.cx.open .cr{opacity:1;transform:scale(1.5)}
+.pt{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:var(--c);opacity:0;pointer-events:none}
+.cx.go .pt{animation:bst .9s ease-out forwards}
+@keyframes bst{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d))}}
+.bring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
+.cx.go .bring{animation:br .8s ease-out}
+@keyframes br{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
+.pn{max-height:0;opacity:0;transform:translateY(-14px) scale(.96);overflow:hidden;padding:0 4px;transition:max-height .7s cubic-bezier(.34,1.2,.64,1),opacity .5s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.pn.open{max-height:190px;opacity:1;transform:none}
+.pn .chip{opacity:0;transform:translateY(8px);transition:.4s}.pn.open .chip{opacity:1;transform:none}
+.pn.open .chip:nth-child(2){transition-delay:.12s}.pn.open .chip:nth-child(3){transition-delay:.2s}.pn.open .chip:nth-child(4){transition-delay:.28s}
+.rc{font-size:12px;color:var(--c);margin:0 4px 6px}.hint{text-align:center;font-size:11px;color:var(--mute);margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="cx" id="cx"><span class="cr"></span><span class="bring"></span><div class="h l">⌕ بحث</div><div class="h r">☰ فلتر</div></div>
+<p class="hint" id="hn">اضغط على الكبسولة لفتحها</p>
+<div class="pn" id="pn">
+<div class="row"><label class="sb"><span style="color:var(--c)">⌕</span><input id="q" placeholder="اكتب اسم الدواء أو المادة الفعالة"><span class="beam"></span></label></div>
+<div class="rc" id="rc">19,408 منتج</div>
+<div class="chips"><span class="chip on">الكل</span><span class="chip">مسكنات</span><span class="chip">فيتامينات</span><span class="chip">أطفال</span></div>
+</div>
+<div class="holo"><div class="hd"><div><div class="cap">قسم الأدوية</div><div class="ttl">الأدوية</div><span class="cnt">19408 منتج</span></div><div class="ring"><div class="pill"><i></i></div></div></div></div>
+<div class="cards" id="cards"></div>
+</div>
+<script>
+var cx=document.getElementById("cx"),pn=document.getElementById("pn"),hn=document.getElementById("hn"),q=document.getElementById("q"),rc=document.getElementById("rc");
+for(var i=0;i<14;i++){var p=document.createElement("span");p.className="pt";p.style.setProperty("--a",(i*360/14)+"deg");p.style.setProperty("--d",(60+(i%3)*28)+"px");cx.appendChild(p)}
+cx.onclick=function(){var o=cx.classList.toggle("open");pn.classList.toggle("open",o);hn.textContent=o?"اضغط مرة تانية لإغلاقها":"اضغط على الكبسولة لفتحها";cx.classList.remove("go");void cx.offsetWidth;if(o)cx.classList.add("go")};
+q.oninput=function(){var l=q.value.trim().length,n=l?Math.max(3,Math.round(19408/Math.pow(3.2,l))):19408;rc.textContent=n.toLocaleString("en")+" منتج"};
+document.querySelectorAll(".chip").forEach(function(c){c.onclick=function(){c.parentNode.querySelectorAll(".chip").forEach(function(y){y.classList.remove("on")});c.classList.add("on")}});
+[["PANADOL 500MG","25"],["ABIDEC DROPS","60"],["LIPITOR 10MG","45"]].forEach(function(p){var d=document.createElement("div");d.className="card";d.innerHTML='<div class="im"><i></i></div><b>'+p[0]+'</b><s>'+p[1]+' ج.م</s>';document.getElementById("cards").appendChild(d);
+d.addEventListener("pointermove",function(e){var r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;d.style.setProperty("--mx",x*100+"%");d.style.setProperty("--my",y*100+"%");d.style.transform="perspective(500px) rotateY("+(x-.5)*22+"deg) rotateX("+(.5-y)*22+"deg) scale(1.04)"});
+d.addEventListener("pointerleave",function(){d.style.transform=""})});
+</script>
+</body>
+</html>

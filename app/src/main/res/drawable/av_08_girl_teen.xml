@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="64"
+                    android:centerY="40"
+                    android:gradientRadius="90"
+                    android:startColor="#2FD3C0"
+                    android:centerColor="#0EA5E9"
+                    android:endColor="#051936" />
+            </aapt:attr>
+        </path>
+        <!-- Girl Teen Head & Hair -->
+        <path android:pathData="M44,48 A20,20 0 1,0 84,48 A20,20 0 1,0 44,48 Z" android:fillColor="#FFD1B3" />
+        <path android:pathData="M42,32 C42,22 52,18 64,18 C76,18 86,22 86,32 C86,64 80,72 80,72 C80,72 88,40 76,30 C64,20 52,20 40,30 C40,40 42,64 42,32 Z" android:fillColor="#1E293B" />
+        <!-- Casual Top -->
+        <path android:pathData="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="74"
+                    android:endX="100"
+                    android:endY="114"
+                    android:startColor="#38BDF8"
+                    android:endColor="#0D9488" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" android:strokeColor="#7DD3FC" android:strokeAlpha="0.8" android:strokeWidth="2.5" />
+</vector>

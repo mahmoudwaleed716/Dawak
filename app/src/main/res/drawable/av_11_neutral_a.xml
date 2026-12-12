@@ -1,0 +1,73 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="45"
+                    android:centerY="36"
+                    android:gradientRadius="94"
+                    android:startColor="#38BDF8"
+                    android:centerColor="#0D6E9E"
+                    android:endColor="#072142" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M4,24 A40,22 0 1,0 84,24 A40,22 0 1,0 4,24 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.16" />
+        <path
+            android:pathData="M20,64 A44,44 0 1,0 108,64 A44,44 0 1,0 20,64 Z"
+            android:strokeColor="#7DD3FC"
+            android:strokeAlpha="0.35"
+            android:strokeWidth="2" />
+        <!-- Neutral User Head -->
+        <path android:pathData="M48,48 A16,16 0 1,0 80,48 A16,16 0 1,0 48,48 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="48"
+                    android:startY="32"
+                    android:endX="80"
+                    android:endY="64"
+                    android:startColor="#FFFFFF"
+                    android:endColor="#CFE9FF" />
+            </aapt:attr>
+        </path>
+        <!-- Neutral Shoulders -->
+        <path android:pathData="M32,110 C34,86 47,75 64,75 C81,75 94,86 96,110 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="32"
+                    android:startY="75"
+                    android:endX="96"
+                    android:endY="110"
+                    android:startColor="#FFFFFF"
+                    android:endColor="#CFE9FF" />
+            </aapt:attr>
+        </path>
+        <!-- Cyan Care Plus Emblem -->
+        <path
+            android:pathData="M71,86 A14,14 0 1,0 99,86 A14,14 0 1,0 71,86 Z"
+            android:fillColor="#06B6D4"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="2.5" />
+        <path
+            android:pathData="M85,80 V92 M79,86 H91"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="3"
+            android:strokeLineCap="round" />
+    </group>
+    <path
+        android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z"
+        android:strokeColor="#7DD3FC"
+        android:strokeAlpha="0.6"
+        android:strokeWidth="2.5" />
+</vector>

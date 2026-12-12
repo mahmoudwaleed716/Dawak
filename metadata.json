@@ -1,0 +1,6 @@
+{
+  "name": "Dawak",
+  "description": "Dawak (دواك) bilingual Arabic/English pharmacy & skincare Android app with 3D healthcare UI, orders, medical services, Excel/CSV catalog import, and owner analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

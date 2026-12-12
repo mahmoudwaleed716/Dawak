@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip01"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg01" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#1558B0"/>
+      <stop offset="100%" stop-color="#092142"/>
+    </radialGradient>
+    <linearGradient id="coat01" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCEEFF"/>
+    </linearGradient>
+    <linearGradient id="skin01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE2CA"/>
+      <stop offset="100%" stop-color="#F1BE98"/>
+    </linearGradient>
+    <linearGradient id="hair01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0B192E"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip01)">
+    <rect width="128" height="128" fill="url(#bg01)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Body / White Pharmacist Coat -->
+    <path d="M22,128 C23,100 38,88 64,88 C90,88 105,100 106,128 Z" fill="url(#coat01)"/>
+    <!-- Inner Cyan Shirt & Tie -->
+    <path d="M51,88 L64,118 L77,88 Z" fill="#0284C7"/>
+    <path d="M61,91 L67,91 L66,112 L64,116 L62,112 Z" fill="#2DD4BF"/>
+    <!-- Coat Lapels -->
+    <path d="M47,89 L55,89 L64,118 L49,110 Z" fill="#E6F4FF" stroke="#B6D8F7" stroke-width="1.5"/>
+    <path d="M81,89 L73,89 L64,118 L79,110 Z" fill="#E6F4FF" stroke="#B6D8F7" stroke-width="1.5"/>
+    <!-- Pocket Badge -->
+    <rect x="75" y="106" width="14" height="9" rx="3" fill="#22D3EE"/>
+    <path d="M80,108.5 H84 M82,106.5 V112.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Neck & Shadow -->
+    <rect x="56" y="74" width="16" height="18" rx="7" fill="#EBB48D"/>
+    <ellipse cx="64" cy="79" rx="9" ry="5" fill="#D59A72" opacity="0.55"/>
+    <!-- Ears -->
+    <circle cx="42" cy="57" r="5.5" fill="#F2BE98"/>
+    <circle cx="86" cy="57" r="5.5" fill="#F2BE98"/>
+    <!-- Head -->
+    <rect x="43" y="31" width="42" height="47" rx="21" fill="url(#skin01)"/>
+    <!-- Hair -->
+    <path d="M42,50 C41,30 52,22 66,22 C80,22 87,32 86,50 C83,41 78,36 68,36 C56,36 48,40 42,50 Z" fill="url(#hair01)"/>
+    <!-- Eyes & Brows -->
+    <path d="M50,49 Q54,46.5 58,49" fill="none" stroke="#163052" stroke-width="2" stroke-linecap="round"/>
+    <path d="M70,49 Q74,46.5 78,49" fill="none" stroke="#163052" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="54" cy="54.5" r="2.7" fill="#0F2747"/>
+    <circle cx="74" cy="54.5" r="2.7" fill="#0F2747"/>
+    <circle cx="55" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <circle cx="75" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <!-- Warm Cheeks & Friendly Smile -->
+    <ellipse cx="49" cy="61" rx="4" ry="2.2" fill="#F4978E" opacity="0.38"/>
+    <ellipse cx="79" cy="61" rx="4" ry="2.2" fill="#F4978E" opacity="0.38"/>
+    <path d="M57,65 Q64,71 71,65" fill="none" stroke="#9A533D" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="2.5"/>
+</svg>

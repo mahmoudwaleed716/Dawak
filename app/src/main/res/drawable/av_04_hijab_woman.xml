@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="128dp"
+    android:height="128dp"
+    android:viewportWidth="128"
+    android:viewportHeight="128">
+    <group>
+        <clip-path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" />
+        <path android:pathData="M0,0 H128 V128 H0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="radial"
+                    android:centerX="64"
+                    android:centerY="40"
+                    android:gradientRadius="90"
+                    android:startColor="#14B8A6"
+                    android:centerColor="#0F766E"
+                    android:endColor="#041E42" />
+            </aapt:attr>
+        </path>
+        <!-- Hijab Woman Face & Hijab -->
+        <path android:pathData="M44,50 A18,18 0 1,0 80,50 A18,18 0 1,0 44,50 Z" android:fillColor="#FCE7D4" />
+        <path android:pathData="M38,24 C38,18 90,18 90,24 C90,64 80,72 80,72 C80,72 94,40 82,32 C70,24 58,24 46,32 C38,40 38,50 38,72 C38,72 38,40 38,24 Z" android:fillColor="#0284C7" />
+        <!-- Casual Top -->
+        <path android:pathData="M28,114 C30,86 45,74 64,74 C83,74 98,86 100,114 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="28"
+                    android:startY="74"
+                    android:endX="100"
+                    android:endY="114"
+                    android:startColor="#38BDF8"
+                    android:endColor="#0369A1" />
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:pathData="M64,3 A61,61 0 1,0 64,125 A61,61 0 1,0 64,3 Z" android:strokeColor="#5EE6D4" android:strokeAlpha="0.8" android:strokeWidth="2.5" />
+</vector>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="circleClip07"><circle cx="64" cy="64" r="61"/></clipPath>
+    <radialGradient id="bg07" cx="35%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="56%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0A1B47"/>
+    </radialGradient>
+    <linearGradient id="polo07" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="skin07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE3CC"/>
+      <stop offset="100%" stop-color="#F0BA92"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circleClip07)">
+    <rect width="128" height="128" fill="url(#bg07)"/>
+    <ellipse cx="44" cy="24" rx="40" ry="22" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Healthcare Assistant Polo & Collar -->
+    <path d="M23,128 C25,99 39,87 64,87 C89,87 103,99 105,128 Z" fill="url(#polo07)"/>
+    <path d="M51,87 L64,104 L77,87 L72,85 L64,96 L56,85 Z" fill="#FFFFFF"/>
+    <!-- Support Headset Mic + Clipboard Badge -->
+    <rect x="75" y="102" width="14" height="16" rx="3" fill="#E0F2FE"/>
+    <rect x="78" y="100" width="8" height="3.5" rx="1.5" fill="#22D3EE"/>
+    <path d="M78,107 H86 M78,111 H85 M78,115 H83" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Neck -->
+    <rect x="56" y="74" width="16" height="16" rx="7" fill="#E5AE87"/>
+    <!-- Ears & Headset -->
+    <circle cx="42" cy="57" r="5.5" fill="#F0BA92"/>
+    <circle cx="86" cy="57" r="5.5" fill="#F0BA92"/>
+    <path d="M40,52 C39,30 50,21 64,21 C78,21 89,30 88,52" fill="none" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="37" y="49" width="6" height="13" rx="3" fill="#06B6D4"/>
+    <rect x="85" y="49" width="6" height="13" rx="3" fill="#06B6D4"/>
+    <path d="M40,61 Q44,68 54,68" fill="none" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="55" cy="68" r="2.2" fill="#22D3EE"/>
+    <!-- Head -->
+    <rect x="43" y="32" width="42" height="46" rx="21" fill="url(#skin07)"/>
+    <!-- Friendly Hair -->
+    <path d="M43,49 C43,32 53,24 65,24 C77,24 85,33 85,49 C80,41 72,38 64,38 C55,38 48,41 43,49 Z" fill="#1E3A5F"/>
+    <!-- Eyes & Smile -->
+    <path d="M50,49 Q54,46.5 58,49" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M70,49 Q74,46.5 78,49" fill="none" stroke="#163052" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="54" cy="54.5" r="2.6" fill="#0F2747"/>
+    <circle cx="74" cy="54.5" r="2.6" fill="#0F2747"/>
+    <circle cx="55" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <circle cx="75" cy="53.5" r="0.9" fill="#FFFFFF"/>
+    <path d="M58,65 Q64,71 70,65" fill="none" stroke="#9A533D" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="#93C5FD" stroke-opacity="0.6" stroke-width="2.5"/>
+</svg>
